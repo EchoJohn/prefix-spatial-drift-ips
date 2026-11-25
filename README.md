@@ -85,9 +85,9 @@ pdflatex main.tex && bibtex main && pdflatex main.tex && pdflatex main.tex
 ## Citation
 
 ```bibtex
-@misc{nehciy2026prefixdrift,
+@misc{liu2026prefixdrift,
   title  = {Recognition Intact, Coordinates Corrupted: Prefix-Induced Axis-Specific Spatial Drift in Multi-Image MLLMs and Training-Free Isolated-Proposal Selection},
-  author = {Nehciy},
+  author = {Yichen Liu},
   year   = {2026},
   howpublished = {Information Retrieval and Artificial Intelligence Course Project},
   url    = {https://github.com/EchoJohn/prefix-spatial-drift-ips}
