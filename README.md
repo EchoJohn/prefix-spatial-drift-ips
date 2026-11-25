@@ -3,7 +3,7 @@
 [![Template: CVPR 2026](https://img.shields.io/badge/Template-CVPR%202026-blue.svg)](paper/main.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Official code, verified experiment logs, figure generation scripts, and **CVPR 2026 LaTeX paper** for our course final project (*Information Retrieval and Artificial Intelligence*, 2026).
+Official code, verified experiment logs, figure generation scripts, and **CVPR 2026 LaTeX paper** for our course final project (*Information Retrieval and Artificial Intelligence*, School of Artificial Intelligence, Beijing University of Posts and Telecommunications, 2026).
 
 ---
 
