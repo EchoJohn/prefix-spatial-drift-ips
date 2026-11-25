@@ -5,11 +5,13 @@
 \label{sec:exp_setup}
 
 To ensure rigorous reproducibility and prevent subtle evaluation artifacts, every experiment follows five strict controls:
-(1)~\textbf{Strict Deduplication}: All exploratory and Stage~2/3 test sets are deduplicated by image path/pair; our cross-family diagnostic suite uses 32 fresh, strictly path-disjoint MIG-Bench targets paired with 32 disjoint distractor images (64 unique images, zero overlap with Pilot~1); our Route~A evaluation uses 32 strictly unique \texttt{multi\_view} pairs and 24 strictly unique \texttt{refer\_grounding} pairs.
-(2)~\textbf{Matched Output Budgets and Native Prompts}: All cross-family and Route~A experiments enforce a uniform 64-token maximum generation budget and each model's documented native coordinate format (JSON pixel \texttt{bbox\_2d} for \texttt{Qwen2.5-VL-7B}, $[0,1000]$ box tokens for \texttt{GLM-4.1V-9B}, \texttt{InternVL3-8B}, and \texttt{Migician-7B}).
-(3)~\textbf{Unclipped Geometry Logging}: Alongside clipped \texttt{Acc@0.5} and \texttt{mIoU}, we log raw parseability, zero-area rates, unclipped center shifts $(\dx, \dy)$ relative to \texttt{C0}, and raw $x/y$ overflow rates.
-(4)~\textbf{Statistical Rigor}: All paired comparisons report two-sided Wilcoxon signed-rank $p$-values and 2,000-resample bootstrap 95\% confidence intervals.
-(5)~\textbf{Hardware and Precision Transparency}: Stage~1 and Stage~2 experiments ran in \texttt{BF16} on a single NVIDIA L4 (24\,GB) GPU; Stage~3 (\texttt{Image A/B} control, unified \hips{}, and exact latency/token profiling) ran on a single Tesla T4 (15\,GB) with 4-bit NF4 LLM quantization and FP16 vision encoder (\texttt{nf4\_4bit\_fp16\_vis}) to minimize compute footprint.
+\begin{itemize}
+    \item \textbf{Strict Deduplication}: All exploratory and Stage~2/3 test sets are deduplicated by image path/pair; our cross-family diagnostic suite uses 32 fresh, strictly path-disjoint MIG-Bench targets paired with 32 disjoint distractor images (64 unique images, zero overlap with Pilot~1); our Route~A evaluation uses 32 strictly unique \texttt{multi\_view} pairs and 24 strictly unique \texttt{refer\_grounding} pairs.
+    \item \textbf{Matched Output Budgets and Native Prompts}: All cross-family and Route~A experiments enforce a uniform 64-token maximum generation budget and each model's documented native coordinate format (JSON pixel \texttt{bbox\_2d} for \texttt{Qwen2.5-VL-7B}, $[0,1000]$ box tokens for \texttt{GLM-4.1V-9B}, \texttt{InternVL3-8B}, and \texttt{Migician-7B}).
+    \item \textbf{Unclipped Geometry Logging}: Alongside clipped \texttt{Acc@0.5} and \texttt{mIoU}, we log raw parseability, zero-area rates, unclipped center shifts $(\dx, \dy)$ relative to \texttt{C0}, and raw $x/y$ overflow rates.
+    \item \textbf{Statistical Rigor}: All paired comparisons report two-sided Wilcoxon signed-rank $p$-values and 2,000-resample bootstrap 95\% confidence intervals.
+    \item \textbf{Hardware and Precision Transparency}: Stage~1 and Stage~2 experiments ran in \texttt{BF16} on a single NVIDIA L4 (24\,GB) GPU; Stage~3 (\texttt{Image A/B} control, unified \hips{}, and exact latency/token profiling) ran on a single Tesla T4 (15\,GB) with 4-bit NF4 LLM quantization and FP16 vision encoder (\texttt{nf4\_4bit\_fp16\_vis}) to minimize compute footprint.
+\end{itemize}
 
 \subsection{Cross-Family Double Dissociation and Causal Axis Bleed}
 \label{sec:exp_diagnosis}
