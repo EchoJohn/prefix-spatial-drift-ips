@@ -1,0 +1,128 @@
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 0, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 is a phone booth on the sidewalk"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 0, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 shows a phone"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 0, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 is a phone"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 0, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 is a phone"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 1, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 1, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 contains the man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 1, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 contains the man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 1, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 contains the man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 2, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 contains a red and blue boat in"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 2, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 shows a red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 2, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 contains a red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 2, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 contains a red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 3, "condition": "C0_target_only", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box <|begin_of_box|>1<|end_of_box|> (red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 3, "condition": "C1_small_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 is a tall white building, Box"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 3, "condition": "C2_large_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 is a tall white building, Box"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 3, "condition": "C3_large_suffix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 1 is a tall"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 4, "condition": "C0_target_only", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 contains a red sign with white let"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 4, "condition": "C1_small_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 2 is a red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 4, "condition": "C2_large_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 2 is a red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 4, "condition": "C3_large_suffix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 1 is a red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 5, "condition": "C0_target_only", "gt_cid": 1, "pred_cid": 3, "correct": false, "raw": "Box 3 contains the image of a man in"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 5, "condition": "C1_small_prefix", "gt_cid": 1, "pred_cid": 3, "correct": false, "raw": "Box 3 in Image 2 shows the figure"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 5, "condition": "C2_large_prefix", "gt_cid": 1, "pred_cid": 3, "correct": false, "raw": "Box 3 contains the figure of a man in"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 5, "condition": "C3_large_suffix", "gt_cid": 1, "pred_cid": 3, "correct": false, "raw": "Box 3 in Image 1 shows the central"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 6, "condition": "C0_target_only", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 contains the person windsurfing,"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 6, "condition": "C1_small_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 2 shows the person"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 6, "condition": "C2_large_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 2 shows a person"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 6, "condition": "C3_large_suffix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 1 shows the woman"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 7, "condition": "C0_target_only", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 shows the area with the brick -"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 7, "condition": "C1_small_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 2 shows the area"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 7, "condition": "C2_large_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 2 shows the area"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 7, "condition": "C3_large_suffix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 1 shows the area"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 8, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 contains a man in a white shirt"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 8, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 contains a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 8, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 contains a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 8, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 contains a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 9, "condition": "C0_target_only", "gt_cid": 2, "pred_cid": 4, "correct": false, "raw": "Box 4 contains a dog with brown and whit"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 9, "condition": "C1_small_prefix", "gt_cid": 2, "pred_cid": 4, "correct": false, "raw": "Box 4 contains the dog with brown and wh"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 9, "condition": "C2_large_prefix", "gt_cid": 2, "pred_cid": 4, "correct": false, "raw": "Box 4 contains the dog with brown and wh"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 9, "condition": "C3_large_suffix", "gt_cid": 2, "pred_cid": 4, "correct": false, "raw": "Box 4 in Image 1 contains the dog"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 10, "condition": "C0_target_only", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 is the red and white barge"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 10, "condition": "C1_small_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 2 shows the red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 10, "condition": "C2_large_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 2 shows a red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 10, "condition": "C3_large_suffix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 1 contains the red"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 11, "condition": "C0_target_only", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 contains a yellow chair positioned"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 11, "condition": "C1_small_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 is a yellow chair positioned betwe"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 11, "condition": "C2_large_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 contains a yellow chair positioned"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 11, "condition": "C3_large_suffix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 1 contains a yellow"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 12, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 contains the large boat on the wat"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 12, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 contains the large"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 12, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 contains the large"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 12, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 contains the large"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 13, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 is a large stone in the grass"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 13, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 is labeled as"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 13, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 is labeled as"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 13, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 is a large"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 14, "condition": "C0_target_only", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 is the only box pointing to an"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 14, "condition": "C1_small_prefix", "gt_cid": 2, "pred_cid": 4, "correct": false, "raw": "Box 4 in Image 2 shows a white"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 14, "condition": "C2_large_prefix", "gt_cid": 2, "pred_cid": 4, "correct": false, "raw": "Box 4 in Image 2 shows a white"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 14, "condition": "C3_large_suffix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 1 shows a car"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 15, "condition": "C0_target_only", "gt_cid": 2, "pred_cid": 3, "correct": false, "raw": "Box 3 is a blue box, but the"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 15, "condition": "C1_small_prefix", "gt_cid": 2, "pred_cid": 3, "correct": false, "raw": "Box 3 in Image 2 is a green"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 15, "condition": "C2_large_prefix", "gt_cid": 2, "pred_cid": 3, "correct": false, "raw": "Box 3 in Image 2 shows a green"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 15, "condition": "C3_large_suffix", "gt_cid": 2, "pred_cid": 3, "correct": false, "raw": "Box 3 in Image 1 is a green"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 16, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 1, "correct": false, "raw": "Box 1 contains a large number of water b"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 16, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 1, "correct": false, "raw": "Box 1 contains a large number of water b"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 16, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 1, "correct": false, "raw": "Box 1 contains a large number of water b"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 16, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 1, "correct": false, "raw": "Box 1 in Image 1 contains a large"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 17, "condition": "C0_target_only", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 17, "condition": "C1_small_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 2 shows the woman"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 17, "condition": "C2_large_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 2 shows the woman"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 17, "condition": "C3_large_suffix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 1 shows the woman"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 18, "condition": "C0_target_only", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box <|begin_of_box|>1<|end_of_box|> cont"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 18, "condition": "C1_small_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 is a red box around the woman"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 18, "condition": "C2_large_prefix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 is a red box around the woman"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 18, "condition": "C3_large_suffix", "gt_cid": 1, "pred_cid": 1, "correct": true, "raw": "Box 1 in Image 1 shows a woman"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 19, "condition": "C0_target_only", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 is a black boat on the water"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 19, "condition": "C1_small_prefix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 2 shows a black"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 19, "condition": "C2_large_prefix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 2 shows a black"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 19, "condition": "C3_large_suffix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 1 is a black"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 20, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 contains the guitar in the man's"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 20, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 shows a guitar"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 20, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 shows a guitar"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 20, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 shows a guitar"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 21, "condition": "C0_target_only", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 contains a colorful poster with a "}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 21, "condition": "C1_small_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 contains a colorful poster with im"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 21, "condition": "C2_large_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 contains a colorful poster with im"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 21, "condition": "C3_large_suffix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 1 shows a colorful"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 22, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 contains a boy in a white and"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 22, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 shows a boy"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 22, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 contains a boy in a white and"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 22, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 shows a boy"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 23, "condition": "C0_target_only", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 contains a man wearing a black shi"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 23, "condition": "C1_small_prefix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 2 shows a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 23, "condition": "C2_large_prefix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 2 shows a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 23, "condition": "C3_large_suffix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 1 shows a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 24, "condition": "C0_target_only", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 contains a person wearing a white "}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 24, "condition": "C1_small_prefix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 2 shows a person"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 24, "condition": "C2_large_prefix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 2 shows a person"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 24, "condition": "C3_large_suffix", "gt_cid": 2, "pred_cid": 2, "correct": true, "raw": "Box 2 in Image 1 shows a person"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 25, "condition": "C0_target_only", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 is a red box that contains a"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 25, "condition": "C1_small_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 25, "condition": "C2_large_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 25, "condition": "C3_large_suffix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 1 contains a group"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 26, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 2, "correct": false, "raw": "Box 2 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 26, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 2, "correct": false, "raw": "Box 2 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 26, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 2, "correct": false, "raw": "Box 2 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 26, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 2, "correct": false, "raw": "Box 2 in Image 1 shows a woman"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 27, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 27, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 27, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 is the one that best matches \""}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 27, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 is the one"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 28, "condition": "C0_target_only", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 contains a TV screen with a cartoo"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 28, "condition": "C1_small_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 2 shows a screen"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 28, "condition": "C2_large_prefix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 2 shows a screen"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 28, "condition": "C3_large_suffix", "gt_cid": 4, "pred_cid": 4, "correct": true, "raw": "Box 4 in Image 1 shows a screen"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 29, "condition": "C0_target_only", "gt_cid": 2, "pred_cid": 1, "correct": false, "raw": "Box 1 contains a man in a blue shirt"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 29, "condition": "C1_small_prefix", "gt_cid": 2, "pred_cid": 1, "correct": false, "raw": "Box 1 in Image 2 contains a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 29, "condition": "C2_large_prefix", "gt_cid": 2, "pred_cid": 1, "correct": false, "raw": "Box 1 in Image 2 contains a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 29, "condition": "C3_large_suffix", "gt_cid": 2, "pred_cid": 1, "correct": false, "raw": "Box 1 in Image 1 contains a man"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 30, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 1, "correct": false, "raw": "Box 1 is a blue box, Box"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 30, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 1, "correct": false, "raw": "Box 1 in Image 2 is a palm"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 30, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 1, "correct": false, "raw": "Box 1 is in the top left corner,"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 30, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 1, "correct": false, "raw": "Box 1 in Image 1 is a blue"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 31, "condition": "C0_target_only", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 contains the blue dress with a whi"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 31, "condition": "C1_small_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 shows a blue"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 31, "condition": "C2_large_prefix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 2 shows a blue"}
+{"model": "zai-org/GLM-4.1V-9B-Thinking", "sample_id": 31, "condition": "C3_large_suffix", "gt_cid": 3, "pred_cid": 3, "correct": true, "raw": "Box 3 in Image 1 shows a blue"}

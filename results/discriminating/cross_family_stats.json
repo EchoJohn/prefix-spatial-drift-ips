@@ -1,0 +1,26 @@
+{
+  "Qwen2.5-VL-7B": {
+    "miou_C2_vs_C0_diff": -0.3641825690671735,
+    "miou_C2_vs_C0_wilcoxon_p": 1.7690715793287562e-05,
+    "miou_C2_vs_C3_diff": -0.12873978501001782,
+    "miou_C2_vs_C3_wilcoxon_p": 0.0015692533679152953,
+    "dy_C2_minus_C0_mean": 0.1250376533189033,
+    "dy_C2_minus_C0_n": 30,
+    "dy_C2_minus_C0_wilcoxon_p": 0.0007978975772857666,
+    "dy_C2_minus_C3_mean": 0.18459885848278704,
+    "dy_C2_minus_C3_n": 28,
+    "dy_C2_minus_C3_wilcoxon_p": 7.450580596923828e-08
+  },
+  "GLM-4.1V-9B": {
+    "miou_C2_vs_C0_diff": -0.11957489418116884,
+    "miou_C2_vs_C0_wilcoxon_p": 0.04332865076139569,
+    "miou_C2_vs_C3_diff": -0.10345835863604917,
+    "miou_C2_vs_C3_wilcoxon_p": 0.12638087355671035,
+    "dy_C2_minus_C0_mean": 0.06329687499999999,
+    "dy_C2_minus_C0_n": 32,
+    "dy_C2_minus_C0_wilcoxon_p": 0.005101846051312974,
+    "dy_C2_minus_C3_mean": 0.0668125,
+    "dy_C2_minus_C3_n": 32,
+    "dy_C2_minus_C3_wilcoxon_p": 0.00011319306597501301
+  }
+}

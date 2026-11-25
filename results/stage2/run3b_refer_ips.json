@@ -1,0 +1,568 @@
+{
+  "summary": {
+    "Joint": {
+      "n": 24,
+      "acc_at_0.5": 0.0,
+      "mean_iou": 0.035279836637313246
+    },
+    "Target_First": {
+      "n": 24,
+      "acc_at_0.5": 0.0,
+      "mean_iou": 0.016753997513971046
+    },
+    "Text_Bridge": {
+      "n": 24,
+      "acc_at_0.5": 0.75,
+      "mean_iou": 0.5747977857258654
+    },
+    "IPS_Ours": {
+      "n": 24,
+      "acc_at_0.5": 0.5416666666666666,
+      "mean_iou": 0.5133804892727757
+    },
+    "IPS_decomposition": {
+      "proposal_recall_at_0.5": 0.875,
+      "sel_acc_given_recalled": 0.6190476190476191,
+      "mean_num_proposals": 2.25,
+      "fallback_used": 0
+    }
+  },
+  "details": {
+    "Joint": [
+      {
+        "id": 0,
+        "iou": 0.078261987365446,
+        "parsed": true
+      },
+      {
+        "id": 1,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 2,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 3,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 4,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 5,
+        "iou": 0.25083044073748906,
+        "parsed": true
+      },
+      {
+        "id": 6,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 7,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 8,
+        "iou": 0.03165686461406778,
+        "parsed": true
+      },
+      {
+        "id": 9,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 10,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 11,
+        "iou": 0.3235033425170742,
+        "parsed": true
+      },
+      {
+        "id": 12,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 13,
+        "iou": 0.08606014598540146,
+        "parsed": true
+      },
+      {
+        "id": 14,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 15,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 16,
+        "iou": 0.06500496654275094,
+        "parsed": true
+      },
+      {
+        "id": 17,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 18,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 19,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 20,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 21,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 22,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 23,
+        "iou": 0.011398331533288472,
+        "parsed": true
+      }
+    ],
+    "Target_First": [
+      {
+        "id": 0,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 1,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 2,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 3,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 4,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 5,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 6,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 7,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 8,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 9,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 10,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 11,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 12,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 13,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 14,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 15,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 16,
+        "iou": 0.4020959403353051,
+        "parsed": true
+      },
+      {
+        "id": 17,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 18,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 19,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 20,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 21,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 22,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 23,
+        "iou": 0.0,
+        "parsed": false
+      }
+    ],
+    "Text_Bridge": [
+      {
+        "id": 0,
+        "iou": 0.6612083528241711,
+        "parsed": true
+      },
+      {
+        "id": 1,
+        "iou": 0.8322592295480885,
+        "parsed": true
+      },
+      {
+        "id": 2,
+        "iou": 0.9058201883004137,
+        "parsed": true
+      },
+      {
+        "id": 3,
+        "iou": 0.5506296022130518,
+        "parsed": true
+      },
+      {
+        "id": 4,
+        "iou": 0.8912390488110138,
+        "parsed": true
+      },
+      {
+        "id": 5,
+        "iou": 0.9208426992925811,
+        "parsed": true
+      },
+      {
+        "id": 6,
+        "iou": 0.5119878155858292,
+        "parsed": true
+      },
+      {
+        "id": 7,
+        "iou": 0.5342594139153352,
+        "parsed": true
+      },
+      {
+        "id": 8,
+        "iou": 0.6922395159896991,
+        "parsed": true
+      },
+      {
+        "id": 9,
+        "iou": 0.6263555419388978,
+        "parsed": true
+      },
+      {
+        "id": 10,
+        "iou": 0.7668217230309701,
+        "parsed": true
+      },
+      {
+        "id": 11,
+        "iou": 0.7094965865383178,
+        "parsed": true
+      },
+      {
+        "id": 12,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 13,
+        "iou": 0.8367998809669208,
+        "parsed": true
+      },
+      {
+        "id": 14,
+        "iou": 0.3394473202658764,
+        "parsed": true
+      },
+      {
+        "id": 15,
+        "iou": 0.7607116374302404,
+        "parsed": true
+      },
+      {
+        "id": 16,
+        "iou": 0.2576805307567482,
+        "parsed": true
+      },
+      {
+        "id": 17,
+        "iou": 0.0,
+        "parsed": true
+      },
+      {
+        "id": 18,
+        "iou": 0.738616225890227,
+        "parsed": true
+      },
+      {
+        "id": 19,
+        "iou": 0.6047022385840953,
+        "parsed": true
+      },
+      {
+        "id": 20,
+        "iou": 0.0,
+        "parsed": false
+      },
+      {
+        "id": 21,
+        "iou": 0.44597476251792,
+        "parsed": true
+      },
+      {
+        "id": 22,
+        "iou": 0.5839934494151817,
+        "parsed": true
+      },
+      {
+        "id": 23,
+        "iou": 0.62406109360519,
+        "parsed": true
+      }
+    ],
+    "IPS_Ours": [
+      {
+        "id": 0,
+        "iou": 0.2034521213265255,
+        "cat": "Broom",
+        "n_cands": 3,
+        "recalled": true
+      },
+      {
+        "id": 1,
+        "iou": 0.8940969274395574,
+        "cat": "Basketball",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 2,
+        "iou": 0.7439506896067553,
+        "cat": "Racket",
+        "n_cands": 2,
+        "recalled": true
+      },
+      {
+        "id": 3,
+        "iou": 0.5817734969621976,
+        "cat": "Umbrella",
+        "n_cands": 2,
+        "recalled": true
+      },
+      {
+        "id": 4,
+        "iou": 0.9223928913334389,
+        "cat": "Luggage",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 5,
+        "iou": 0.9127530051330052,
+        "cat": "Teapot",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 6,
+        "iou": 0.0,
+        "cat": "Car",
+        "n_cands": 6,
+        "recalled": true
+      },
+      {
+        "id": 7,
+        "iou": 0.09742193298933462,
+        "cat": "boxing gloves",
+        "n_cands": 3,
+        "recalled": true
+      },
+      {
+        "id": 8,
+        "iou": 0.824185646445137,
+        "cat": "Cup",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 9,
+        "iou": 0.4610742323898352,
+        "cat": "Bicycle",
+        "n_cands": 3,
+        "recalled": false
+      },
+      {
+        "id": 10,
+        "iou": 0.7510434230817892,
+        "cat": "bench",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 11,
+        "iou": 0.06778585100572822,
+        "cat": "Tower",
+        "n_cands": 4,
+        "recalled": true
+      },
+      {
+        "id": 12,
+        "iou": 0.0,
+        "cat": "airplane",
+        "n_cands": 2,
+        "recalled": false
+      },
+      {
+        "id": 13,
+        "iou": 0.8696576543311452,
+        "cat": "animal",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 14,
+        "iou": 0.0,
+        "cat": "Clothing",
+        "n_cands": 4,
+        "recalled": true
+      },
+      {
+        "id": 15,
+        "iou": 0.0,
+        "cat": "Controller",
+        "n_cands": 4,
+        "recalled": true
+      },
+      {
+        "id": 16,
+        "iou": 0.856548352930805,
+        "cat": "Racket",
+        "n_cands": 2,
+        "recalled": true
+      },
+      {
+        "id": 17,
+        "iou": 0.914504173610407,
+        "cat": "Newspaper",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 18,
+        "iou": 0.11867947433461418,
+        "cat": "Kite",
+        "n_cands": 2,
+        "recalled": true
+      },
+      {
+        "id": 19,
+        "iou": 0.692051646342266,
+        "cat": "Microphone",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 20,
+        "iou": 0.7908643677388977,
+        "cat": "Dumbbell",
+        "n_cands": 1,
+        "recalled": true
+      },
+      {
+        "id": 21,
+        "iou": 0.25361277751549055,
+        "cat": "Bottle",
+        "n_cands": 6,
+        "recalled": true
+      },
+      {
+        "id": 22,
+        "iou": 0.4014308387584552,
+        "cat": "Cake",
+        "n_cands": 1,
+        "recalled": false
+      },
+      {
+        "id": 23,
+        "iou": 0.9638522392712293,
+        "cat": "hat",
+        "n_cands": 1,
+        "recalled": true
+      }
+    ]
+  }
+}

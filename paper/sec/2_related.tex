@@ -1,0 +1,24 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Multi-Image and Cross-View Visual Grounding.}
+Recent benchmarks extend single-image referring expression comprehension to multi-image and cross-view settings where models must identify both the target image and target region.
+MC-Bench~\cite{xu2025mcbench} evaluates dual-image referring, comparison, and reasoning across 2,000 image pairs and shows that modular pipelines (MLLM image selection + referring phrase generation + external detector) outperform early end-to-end MLLMs.
+Migician~\cite{li2025migician} introduces MIG-Bench and trains a 7B model on MGrounding-630k for free-form multi-image grounding, noting that text-only intermediates can lose fine-grained visual correspondence.
+Subsequent training-based works expand task coverage and optimization objectives, including variable-count multi-image grounding in GeM-VG~\cite{zheng2026gemvg}, reinforcement learning in MIRG-RL~\cite{mirgrl2025}, compositional distractor and image-attribution rewards in CGC~\cite{zheng2026cgc}, and differential localization in DiG~\cite{tao2026dig}.
+In cross-view settings, PersReFex~\cite{tang2024persrefex}, ReCoG~\cite{li2026recog}, ReasonMatch-Bench~\cite{zhong2026reasonmatch}, and OneScene-Bench~\cite{suhas2026onescene} investigate viewpoint shifts, region correspondence, and cross-view consistency.
+Rather than scaling multi-image training corpora, our work diagnoses \emph{why} off-the-shelf native-grounding MLLMs collapse on continuous box regression under multi-image prefixes even when cross-image recognition succeeds.
+
+\paragraph{Cross-Image Interference and Position Bias in MLLMs.}
+Growing evidence indicates that multi-image MLLMs suffer from slot-order sensitivity and inter-image feature leakage.
+Tian~\etal~\cite{tian2025positionbias} identify position bias in multi-image visual question answering (VQA) and propose order-aware mitigation.
+VDAHM~\cite{vdahm2026} modulates visual-delimiter attention heads without retraining to curb cross-image leakage, while FOCUS~\cite{focus2026} suppresses interference by noise-masking irrelevant images and combining logits.
+Most closely related to our diagnostic angle, Back to the Question~\cite{backtothequestion2026} demonstrates that multi-image QA failures persist even after correct image identification due to prefill distractor pathways.
+Crucially, however, prior studies focus primarily on \emph{semantic QA} or generic attention leakage.
+We show that continuous 2D coordinate readout exhibits a distinct, geometry-coupled failure mode: preceding images cause directional, axis-specific spatial drift ($\dx$ for wide prefixes, $\dy$ for tall prefixes) even when discrete visual recognition on the exact same pixels remains intact.
+
+\paragraph{Proposal-Based Decoupling and Visual Prompting.}
+Decoupling object proposal generation from semantic selection has proven effective across single-image and reference-conditioned grounding.
+Set-of-Mark (SoM) prompting~\cite{yang2023som} overlays discrete numeric markers onto candidate regions so MLLMs can select instances by ID rather than regressing raw coordinates.
+MRVG~\cite{wang2025mrvg} performs reference-conditioned detection and matches textual object profiles across images, whereas Ma~\etal~\cite{ma2026proposals} explicitly separate proposal recall from selection accuracy when evaluating grounding interfaces.
+Our training-free \ips{} and \hips{} methods build on these insights with a targeted mechanistic motivation: by generating candidate boxes strictly on the \emph{isolated} target image (zero prefix context) and restricting the multi-image MLLM to discrete SoM ID selection, we guarantee uncorrupted target-frame geometry while retaining direct visual cross-view comparison that text-only bridges discard.

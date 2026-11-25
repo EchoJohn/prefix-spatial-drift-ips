@@ -1,0 +1,69 @@
+\section{Diagnosing Prefix-Induced Spatial Drift}
+\label{sec:diagnosis}
+
+We systematically investigate why native-grounding MLLMs fail on multi-image and cross-view visual grounding through a three-stage controlled study:
+(1)~exploratory failure decomposition on MIG-Bench~\cite{li2025migician} (Section~\ref{sec:diag_pilot1});
+(2)~a strictly path-disjoint, cross-family double-dissociation benchmark across four models spanning three independent architectures (Section~\ref{sec:diag_crossfamily}); and
+(3)~an equal-token aspect-ratio causal test isolating 2D spatial-extent bleed (Section~\ref{sec:diag_aspect}).
+
+\subsection{Exploratory Failure Analysis on MIG-Bench}
+\label{sec:diag_pilot1}
+
+We first evaluate frozen \texttt{Qwen2.5-VL-7B-Instruct}~\cite{bai2025qwen25vl} across four core MIG-Bench subtasks using real ground-truth annotations: \texttt{group\_grounding} ($n{=}24$ distinct 4-image groups), \texttt{common\_object} ($n{=}20$ groups), \texttt{refer\_grounding} ($n{=}24$ unique targets), and \texttt{multi\_view} ($n{=}19$ strictly deduplicated cross-view pairs; all 776 prediction rows were independently audited and recomputed).
+
+\paragraph{Bottleneck: Coordinate Readout, Not Target Selection.}
+On unconstrained \texttt{group\_grounding}, \texttt{Qwen2.5-VL-7B} identifies the correct target image with \textbf{87.5\%} accuracy (21/24), yet its joint end-to-end bounding-box accuracy (\texttt{Acc@0.5}) collapses to \textbf{16.7\%} (only 19.0\% conditioned on selecting the right image).
+Simply feeding the routed target image \emph{alone} back into the exact same frozen model (\texttt{Route-then-Isolate}) multiplies joint \texttt{Acc@0.5} by $2.5\times$ to \textbf{41.7\%} (0.420 vs.\ 0.235 mIoU).
+On the 20 items where both pipelines route to the exact same correct image, joint grounding succeeds on only 4/20 whereas isolated grounding succeeds on 10/20.
+Even when the ground-truth image index is explicitly given in the prompt (\texttt{Joint-Explicit}), accuracy drops 25.0 percentage points below the single-image oracle (\textbf{20.8\%} vs.\ \textbf{45.8\%}).
+
+\paragraph{Consistent Slot-Order Asymmetry and Falsified Naive Fixes.}
+Across all four MIG-Bench subtasks, placing the target image first (\texttt{Slot 1}) consistently outperforms placing it after context images (\texttt{Slot 2/4}): \texttt{group\_grounding} rises from 16.7\% to 33.3\%; \texttt{refer\_grounding} jumps from 4.2\% to 37.5\% while raw vertical out-of-bounds overflow ($y_2 > H$) plunges from \textbf{47.1\%} to \textbf{10.5\%}; \texttt{common\_object} increases from 15.0\% to 20.0\%; and \texttt{multi\_view} rises from 0.0\% to 5.0\%.
+Crucially, two intuitive single-pass fixes fail under controlled checks:
+(i)~\textbf{Decode-only visual attention masking (TL-VAM)}, which allows full cross-image prefill but masks out non-target visual tokens during coordinate decoding (verified via an active \texttt{Mask-ALL} control), \emph{degrades} \texttt{group\_grounding} mIoU (0.258 vs.\ 0.292);
+(ii)~\textbf{Explicit target-dimension prompting} (stating the exact target pixel width $W$ and height $H$ and bounding constraints in the prompt) fails to prevent zero-IoU drift on 4 out of 5 representative overflow failures.
+Moreover, horizontally mirroring the reference view (\texttt{View 1}) in \texttt{multi\_view} ($n{=}12$ deduplicated off-center pairs) induces a strong horizontal shift in the predicted target box on the \emph{unchanged} target image ($r{=}+0.759$, fitted slope $0.484$, mean Self-IoU $0.139$), highlighting severe cross-image coordinate instability.
+
+\subsection{Cross-Family Double Dissociation Protocol}
+\label{sec:diag_crossfamily}
+
+A critical threat to generality is that prefix-induced coordinate collapse might be an artifact of a single backbone (\texttt{Qwen2.5-VL}), pixel-space coordinate output, or numeral image labels.
+To rigorously test cross-family generality, we construct a fresh benchmark of \textbf{32 strictly path-disjoint targets} paired with 32 disjoint irrelevant distractor images (64 unique MIG-Bench images with zero overlap with our exploratory subset).
+All models are evaluated under an \textbf{equal 64-token generation budget} using each model's documented native coordinate prompt and processor across four controlled conditions holding target pixels and referring expressions strictly fixed:
+\begin{itemize}
+    \item \texttt{C0} (\emph{Target Only}): $[I_{\text{tgt}}]$;
+    \item \texttt{C1} (\emph{Small Prefix}): $[I_{\text{dist}}^{112\times 112}, I_{\text{tgt}}]$;
+    \item \texttt{C2} (\emph{Large Prefix}): $[I_{\text{dist}}^{448\times 448}, I_{\text{tgt}}]$;
+    \item \texttt{C3} (\emph{Large Suffix}): $[I_{\text{tgt}}, I_{\text{dist}}^{448\times 448}]$.
+\end{itemize}
+We evaluate four models spanning \textbf{three genuinely independent VLM architectures} plus a 630K multi-image grounding specialist:
+(1)~\texttt{Qwen2.5-VL-7B-Instruct}~\cite{bai2025qwen25vl} (Qwen-ViT + Qwen2.5, 3D MRoPE, pixel coordinates);
+(2)~\texttt{GLM-4.1V-9B-Thinking}~\cite{hong2025glm41v} (AimV2 + GLM-4, $[0, 1000]$ normalized coordinates);
+(3)~\texttt{InternVL3-8B}~\cite{zhu2025internvl3} (InternViT-300M dynamic tiling, \emph{no} 3D MRoPE, $[0, 1000]$ coordinates); and
+(4)~\texttt{Migician-7B}~\cite{li2025migician} (Qwen2-VL fine-tuned on MGrounding-630k).
+
+\paragraph{Paired Unclipped Geometry and Discrete SoM Probe.}
+Because post-hoc box clipping masks out-of-bounds excursions, we log \emph{unclipped} center displacements $(\dx, \dy)$ relative to \texttt{C0} alongside raw axis overflow rates ($x_2 > W$ or $y_2 > H$) and clipped benchmark \texttt{Acc@0.5}/\texttt{mIoU}.
+Critically, on the \emph{exact same} 32 targets and four context conditions, we pair free-form box regression with a \textbf{Fixed-Candidate Set-of-Mark (SoM) discrete selection probe} (\texttt{[1..4]}): one ground-truth box and three hard-negative distractors are drawn on $I_{\text{tgt}}$ with randomized IDs, and the model outputs only the target digit.
+This directly decouples \emph{instance recognition} from \emph{continuous spatial coordinate readout}.
+
+\paragraph{Label-Counterbalancing Control.}
+To verify that drift is not caused by numeral tags (\texttt{"Image 1:"} / \texttt{"Image 2:"}), we re-evaluate \texttt{C2} and \texttt{C3} on all 32 fresh targets using alphabetic labels (\texttt{"Image A:"} / \texttt{"Image B:"}).
+As reported in Section~\ref{sec:exp_diagnosis}, alphabetic labeling reproduces an even sharper prefix-vs-suffix collapse ($\Delta\mathrm{mIoU}{=}-0.209$, $p{=}1.2\times 10^{-4}$; $\Delta y{=}+0.266$, $p{=}1.0\times 10^{-5}$), decisively ruling out numeral-token interference.
+
+\subsection{Causal Mechanism: Equal-Token Aspect-Ratio Test}
+\label{sec:diag_aspect}
+
+Why does a larger preceding image (\texttt{C2}) push target coordinates systematically downward ($+\dy$) whereas moving the exact same distractor after the target (\texttt{C3}) eliminates downward drift?
+Two competing hypotheses explain \texttt{C1} vs.\ \texttt{C2}:
+\begin{itemize}
+    \item \textbf{$H_1$ (1D Sequence-Length Distraction)}: Adding more preceding visual tokens dilutes attention regardless of the prefix image's 2D spatial aspect ratio.
+    \item \textbf{$H_2$ (2D Axis-Specific Spatial-Extent Bleed)}: The preceding image's 2D width $W_{\text{prev}}$ and height $H_{\text{prev}}$ bleed along their respective $x$ and $y$ coordinate axes into the target image's readout frame (an implicit canvas-concatenation bias).
+\end{itemize}
+To separate $H_1$ from $H_2$ causally, we construct two prefix distractors on the exact same 32 fresh targets that share \textbf{identical pixel area and exact input token count} (316.47 tokens mean on \texttt{Qwen2.5-VL-7B}; 289.47 tokens on \texttt{Migician-7B}), differing \emph{only} in 2D aspect ratio:
+\begin{itemize}
+    \item \texttt{C4} (\emph{Wide Prefix}): $448 \times 112$ ($4{:}1$ aspect ratio);
+    \item \texttt{C5} (\emph{Tall Prefix}): $112 \times 448$ ($1{:}4$ aspect ratio).
+\end{itemize}
+Under $H_1$, \texttt{C4} and \texttt{C5} must induce statistically indistinguishable $(\dx, \dy)$ distributions. Under $H_2$, \texttt{C4} must selectively inflate rightward drift ($+\dx$) and $x$-overflow, while \texttt{C5} must selectively inflate downward drift ($+\dy$) and $y$-overflow.
+As verified in Section~\ref{sec:exp_diagnosis}, paired Wilcoxon tests confirm $H_2$ on \emph{both} axes simultaneously ($\Delta x$ shift $p{=}0.0053$, $\Delta y$ shift $p{=}0.0108$).

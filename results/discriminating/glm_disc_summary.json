@@ -1,0 +1,88 @@
+{
+  "free_box": {
+    "C0_target_only": {
+      "n": 32,
+      "parse_rate": 1.0,
+      "zero_area_rate": 0.0,
+      "overflow_x_rate": 0.0,
+      "overflow_y_rate": 0.0,
+      "acc_at_0.5": 0.78125,
+      "mean_iou": 0.6809852092806176,
+      "unclipped_mean_dx_vs_C0": 0.0,
+      "unclipped_mean_dy_vs_C0": 0.0,
+      "mean_in_tokens": 233.46875
+    },
+    "C1_small_prefix": {
+      "n": 32,
+      "parse_rate": 1.0,
+      "zero_area_rate": 0.0,
+      "overflow_x_rate": 0.0,
+      "overflow_y_rate": 0.0,
+      "acc_at_0.5": 0.78125,
+      "mean_iou": 0.6512298281864368,
+      "unclipped_mean_dx_vs_C0": -0.005390624999999994,
+      "unclipped_mean_dy_vs_C0": 0.028890625000000003,
+      "mean_in_tokens": 260.46875
+    },
+    "C2_large_prefix": {
+      "n": 32,
+      "parse_rate": 1.0,
+      "zero_area_rate": 0.0,
+      "overflow_x_rate": 0.0,
+      "overflow_y_rate": 0.0,
+      "acc_at_0.5": 0.65625,
+      "mean_iou": 0.5614103150994487,
+      "unclipped_mean_dx_vs_C0": -0.005437499999999994,
+      "unclipped_mean_dy_vs_C0": 0.06329687499999999,
+      "mean_in_tokens": 421.46875
+    },
+    "C3_large_suffix": {
+      "n": 32,
+      "parse_rate": 1.0,
+      "zero_area_rate": 0.0,
+      "overflow_x_rate": 0.0,
+      "overflow_y_rate": 0.0,
+      "acc_at_0.5": 0.71875,
+      "mean_iou": 0.6648686737354979,
+      "unclipped_mean_dx_vs_C0": -0.005765624999999991,
+      "unclipped_mean_dy_vs_C0": -0.003515624999999998,
+      "mean_in_tokens": 421.46875
+    }
+  },
+  "som_selection_raw": {
+    "C0_target_only": {
+      "n": 32,
+      "sel_acc": 0.15625
+    },
+    "C1_small_prefix": {
+      "n": 32,
+      "sel_acc": 0.0
+    },
+    "C2_large_prefix": {
+      "n": 32,
+      "sel_acc": 0.0
+    },
+    "C3_large_suffix": {
+      "n": 32,
+      "sel_acc": 0.03125
+    }
+  },
+  "som_selection_v2": {
+    "C0_target_only": {
+      "n": 32,
+      "sel_acc": 0.78125
+    },
+    "C1_small_prefix": {
+      "n": 32,
+      "sel_acc": 0.75
+    },
+    "C2_large_prefix": {
+      "n": 32,
+      "sel_acc": 0.75
+    },
+    "C3_large_suffix": {
+      "n": 32,
+      "sel_acc": 0.78125
+    }
+  }
+}

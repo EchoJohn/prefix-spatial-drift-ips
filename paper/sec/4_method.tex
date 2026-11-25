@@ -1,0 +1,66 @@
+\section{Method: Isolated-Proposal Selection}
+\label{sec:method}
+
+Our diagnostic findings in Section~\ref{sec:diagnosis} expose a stark asymmetry in multi-image MLLMs:
+(i)~free-form coordinate regression over a multi-image sequence $[I_1, \dots, I_M]$ suffers severe prefix-induced axis-specific spatial drift ($\dx, \dy$), and naive single-pass interventions (decode-only attention masking or explicit target-dimension prompting) fail to eliminate it;
+(ii)~conversely, \emph{discrete candidate-ID selection} over numbered visual overlays remains nearly invariant under identical multi-image prefixes across all three tested MLLM architectures.
+This double dissociation motivates a minimal, strictly zero-training architectural decoupling: \textbf{Isolated-Proposal Selection (\ips{})} and its unified extension \textbf{\hips{}}.
+
+\subsection{Formulation and Design Principles}
+Given a multi-image input consisting of context/reference image(s) $\mathcal{I}_{\text{ctx}}$ (e.g., a reference view $I_{\text{ref}}$ containing a queried object or red-boxed target) and a target image $I_{\text{tgt}} \in \mathbb{R}^{H \times W \times 3}$ (either specified by the task or selected via a frozen MLLM router), our objective is to predict a bounding box $b^* = [x_1, y_1, x_2, y_2] \in [0, 1]^4$ in $I_{\text{tgt}}$'s local coordinate frame without any parameter updates.
+
+To prevent preceding visual tokens from contaminating target-frame geometry while preserving direct visual comparison across views, we factor grounding into two strictly decoupled stages (Algorithm~\ref{alg:ips}):
+
+\paragraph{Stage 1: Prefix-Free Isolated Proposal Generation.}
+All bounding-box coordinates are generated strictly from the \emph{isolated} target image $I_{\text{tgt}}$ alone---with \textbf{zero} preceding context images in the visual input---eliminating prefix-induced coordinate bleed by construction.
+We investigate two zero-training proposal pools:
+\begin{enumerate}
+    \item \textbf{\ips{} (Detector-Only Pool)}: We query the frozen MLLM on $I_{\text{ref}}$ alone to extract a concise 1--2 word open-vocabulary category cue $c$ (e.g., \texttt{person}, \texttt{bottle}, \texttt{chair}). We then run a frozen open-vocabulary detector (GroundingDINO-Base~\cite{liu2024groundingdino}) exclusively on $I_{\text{tgt}}$ with query $c$ to obtain up to $K{=}6$ NMS-filtered proposals $\mathcal{P}_{\text{det}} = \{b_1, \dots, b_m\}$ (filtering degenerate full-frame boxes with area $>0.92$).
+    \item \textbf{\hips{} (Unified Detector $\cup$ Isolated-VLM Pool)}: Open-vocabulary detectors excel at multi-instance recall in cluttered cross-view scenes but can miss fine-grained referring expressions or rare objects; conversely, an isolated single-image VLM text bridge excels on distinctive single-instance references~\cite{xu2025mcbench}. \hips{} forms a unified prefix-free candidate pool by taking the IoU-deduplicated union of the isolated single-image VLM box $b_{\text{vlm}}$ (generated from a short 6--12 word reference description $d$ on $I_{\text{tgt}}$ alone) and the top-5 isolated detector boxes:
+    \begin{equation}
+        \mathcal{P}_{\text{hyb}} = \mathrm{Dedup}_{\tau}\!\left(\{b_{\text{vlm}}\} \cup \mathcal{P}_{\text{det}}^{(5)}\right), \quad |\mathcal{P}_{\text{hyb}}| \le K,
+    \end{equation}
+    where $\tau{=}0.65$ suppresses near-duplicate boxes while retaining complementary candidates.
+\end{enumerate}
+
+\paragraph{Stage 2: Visual-Anchored Multi-Image Discrete Selection.}
+If $|\mathcal{P}| = 1$ (a single uncontested isolated candidate, common in single-instance reference tasks), \hips{} directly returns that box---bypassing an unnecessary multi-image forward pass and avoiding visual marker occlusion on small lone targets.
+When $|\mathcal{P}| \ge 2$, we deterministically shuffle candidate ordering (eliminating ID-order bias) and overlay crisp, thin color-coded outlines with compact corner numeric badges $\{1, \dots, |\mathcal{P}|\}$ onto $I_{\text{tgt}}$ to produce a Set-of-Mark~\cite{yang2023som} image $\tilde{I}_{\text{tgt}}$.
+Finally, we invoke the \emph{same frozen multi-image MLLM} over $[I_{\text{ref}}, \tilde{I}_{\text{tgt}}]$ solely to output a single discrete candidate index:
+\begin{equation}
+    c^* = \arg\max_{k \in \{1, \dots, |\mathcal{P}|\}} P_{\theta}\!\left(k \mid I_{\text{ref}}, \tilde{I}_{\text{tgt}}, Q_{\text{sel}}\right), \quad \hat{b} = \mathcal{P}[c^*].
+\end{equation}
+Because the multi-image MLLM never regresses continuous coordinates, every output box $\hat{b}$ is guaranteed to originate from $I_{\text{tgt}}$'s uncorrupted local coordinate frame, while the selection decision retains full access to pixel-level cross-view appearance and spatial context.
+
+\begin{algorithm}[t]
+\caption{Zero-Training \ips{} / \hips{}}
+\label{alg:ips}
+\small
+\begin{algorithmic}[1]
+\REQUIRE Reference image $I_{\text{ref}}$, target image $I_{\text{tgt}}$, frozen MLLM $\mathcal{M}$, frozen detector $\mathcal{D}$, max proposals $K{=}6$, dedup threshold $\tau{=}0.65$.
+\STATE \textbf{// Stage 1: Prefix-Free Isolated Proposals (Zero Context Images)}
+\STATE Extract concise category cue $c \leftarrow \mathcal{M}(I_{\text{ref}}, Q_{\text{cat}})$
+\STATE $\mathcal{P}_{\text{det}} \leftarrow \mathcal{D}(I_{\text{tgt}}, c;\, K)$ \COMMENT{Isolated target only}
+\IF{using \hips{}}
+    \STATE Extract short appearance cue $d \leftarrow \mathcal{M}(I_{\text{ref}}, Q_{\text{desc}})$
+    \STATE $b_{\text{vlm}} \leftarrow \mathcal{M}(I_{\text{tgt}}, d)$ \COMMENT{Isolated target only}
+    \STATE $\mathcal{P} \leftarrow \mathrm{Dedup}_{\tau}(\{b_{\text{vlm}}\} \cup \mathcal{P}_{\text{det}}^{(5)},\, K)$
+\ELSE
+    \STATE $\mathcal{P} \leftarrow \mathcal{P}_{\text{det}}$
+\ENDIF
+\STATE \textbf{// Stage 2: Visual-Anchored Discrete Selection}
+\IF{$|\mathcal{P}| = 1$}
+    \RETURN $\mathcal{P}[1]$ \COMMENT{Single-candidate bypass}
+\ENDIF
+\STATE Shuffle $\mathcal{P}$; render numbered SoM markers $\tilde{I}_{\text{tgt}} \leftarrow \mathrm{DrawSoM}(I_{\text{tgt}}, \mathcal{P})$
+\STATE $c^* \leftarrow \mathcal{M}([I_{\text{ref}}, \tilde{I}_{\text{tgt}}], Q_{\text{sel}})$ \COMMENT{Discrete ID $\in \{1,\dots,|\mathcal{P}|\}$}
+\RETURN $\mathcal{P}[c^*]$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Explicit Diagnostic Decomposition}
+Following Ma~\etal~\cite{ma2026proposals}, we never conflate proposal generation with cross-image matching. Every evaluation of \ips{} and \hips{} reports four orthogonal metrics:
+(1)~\textbf{Proposal Recall ($\mathrm{Rec@0.5}$)}: fraction of targets with $\max_{b \in \mathcal{P}} \mathrm{IoU}(b, b_{\text{gt}}) \ge 0.5$;
+(2)~\textbf{Conditional Selection Accuracy ($\mathrm{SelAcc} \mid \mathrm{Rec}$)}: fraction of recalled targets where the MLLM selects a candidate with $\mathrm{IoU} \ge 0.5$;
+(3)~\textbf{End-to-End Grounding ($\mathrm{Acc@0.5}, \mathrm{mIoU}$)} and \textbf{Cross-View Mirror Stability} (identical-ID rate and mean Self-IoU under horizontal mirroring of $I_{\text{ref}}$); and
+(4)~\textbf{Compute Accounting}: exact forward passes, input/output tokens, and wall-clock latency per sample.

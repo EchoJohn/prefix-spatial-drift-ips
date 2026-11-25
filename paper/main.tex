@@ -1,0 +1,46 @@
+% CVPR 2026 Paper Template; see https://github.com/cvpr-org/author-kit
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+%%%%%%%%% PAPER TYPE - AUTHOR VERSION WITH PAGE NUMBERS
+\usepackage[pagenumbers]{cvpr}
+
+% Import additional packages in the preamble file, before hyperref
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+%%%%%%%%% PAPER ID
+\def\paperID{Course-Final-2026}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+%%%%%%%%% TITLE
+\title{Recognition Intact, Coordinates Corrupted:\\
+Prefix-Induced Axis-Specific Spatial Drift in Multi-Image MLLMs\\
+and Training-Free Isolated-Proposal Selection}
+
+%%%%%%%%% AUTHORS (Edit Name / Student ID / Institution if needed)
+\author{Nehciy\thanks{Course Final Project for \emph{Information Retrieval and Artificial Intelligence} (2026). Code, raw prediction logs, and reproducible scripts are publicly available at \url{https://github.com/EchoJohn/prefix-spatial-drift-ips}.}\\
+Department of Computer Science\\
+{\tt\small https://github.com/EchoJohn/prefix-spatial-drift-ips}
+}
+
+\begin{document}
+\maketitle
+
+\input{sec/0_abstract}
+\input{sec/1_intro}
+\input{sec/2_related}
+\input{sec/3_diagnosis}
+\input{sec/4_method}
+\input{sec/5_experiments}
+\input{sec/6_discussion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+\end{document}

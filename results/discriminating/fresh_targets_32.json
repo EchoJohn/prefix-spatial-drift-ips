@@ -1,0 +1,386 @@
+[
+  {
+    "id": 0,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_2858595.jpg",
+    "expr": "a phone booth on the sidewalk",
+    "gt_box": [
+      0.895,
+      0.518,
+      0.995,
+      0.872
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_8212449.jpg"
+  },
+  {
+    "id": 1,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_7167038.jpg",
+    "expr": "a man in a white tank top",
+    "gt_box": [
+      0.318,
+      0.255,
+      0.566,
+      0.997
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_11094542.jpg"
+  },
+  {
+    "id": 2,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_4982225.jpg",
+    "expr": "red and blue boat in the water",
+    "gt_box": [
+      0.762,
+      0.597,
+      0.899,
+      0.729
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_9899921.jpg"
+  },
+  {
+    "id": 3,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_2929967.jpg",
+    "expr": "a tall white building",
+    "gt_box": [
+      0.263,
+      0.211,
+      0.714,
+      0.999
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_3449395.jpg"
+  },
+  {
+    "id": 4,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_6280947.jpg",
+    "expr": "a red sign with white letters",
+    "gt_box": [
+      0.303,
+      0.724,
+      0.36,
+      0.815
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_8698525.jpg"
+  },
+  {
+    "id": 5,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_8672272.jpg",
+    "expr": "a picture of a man on a postage stamp",
+    "gt_box": [
+      0.145,
+      0.129,
+      0.652,
+      0.853
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_5284166.jpg"
+  },
+  {
+    "id": 6,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_9165974.jpg",
+    "expr": "the woman is holding a pole",
+    "gt_box": [
+      0.456,
+      0.241,
+      0.551,
+      0.447
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_8452993.jpg"
+  },
+  {
+    "id": 7,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_5009903.jpg",
+    "expr": "the road is made of bricks",
+    "gt_box": [
+      0.0,
+      0.757,
+      0.999,
+      0.999
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_8800211.jpg"
+  },
+  {
+    "id": 8,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_7557531.jpg",
+    "expr": "a man in a white shirt kicking a ball",
+    "gt_box": [
+      0.622,
+      0.303,
+      0.887,
+      0.768
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_10968709.jpg"
+  },
+  {
+    "id": 9,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_8189015.jpg",
+    "expr": "a dog with brown and white fur",
+    "gt_box": [
+      0.0,
+      0.003,
+      0.88,
+      0.997
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_6577292.jpg"
+  },
+  {
+    "id": 10,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_187015.jpg",
+    "expr": "a red and white barge with the name hamburg sued written on it",
+    "gt_box": [
+      0.051,
+      0.696,
+      0.976,
+      0.833
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_1477927.jpg"
+  },
+  {
+    "id": 11,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_7967881.jpg",
+    "expr": "a yellow chair in the middle of the other two chairs",
+    "gt_box": [
+      0.629,
+      0.609,
+      0.772,
+      0.969
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_1536497.jpg"
+  },
+  {
+    "id": 12,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_165984.jpg",
+    "expr": "the large boat on the water",
+    "gt_box": [
+      0.545,
+      0.138,
+      0.672,
+      0.576
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_5496876.jpg"
+  },
+  {
+    "id": 13,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_10762497.jpg",
+    "expr": "a large stone in the grass",
+    "gt_box": [
+      0.297,
+      0.839,
+      0.398,
+      0.948
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_6295255.jpg"
+  },
+  {
+    "id": 14,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_10959128.jpg",
+    "expr": "the car is white in color",
+    "gt_box": [
+      0.901,
+      0.788,
+      0.999,
+      0.856
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_5101314.jpg"
+  },
+  {
+    "id": 15,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_1428741.jpg",
+    "expr": "green and white sign on the side of the building",
+    "gt_box": [
+      0.0,
+      0.0,
+      0.275,
+      0.989
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_5555910.jpg"
+  },
+  {
+    "id": 16,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_2895554.jpg",
+    "expr": "a large amount of water bottles",
+    "gt_box": [
+      0.009,
+      0.0,
+      0.999,
+      0.991
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_2480807.jpg"
+  },
+  {
+    "id": 17,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_1175800.jpg",
+    "expr": "the woman is holding a bouquet of flowers",
+    "gt_box": [
+      0.453,
+      0.495,
+      0.567,
+      0.599
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_2500599.jpg"
+  },
+  {
+    "id": 18,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_2942320.jpg",
+    "expr": "a woman in a pink shirt and blue pants",
+    "gt_box": [
+      0.354,
+      0.395,
+      0.762,
+      0.955
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_1105212.jpg"
+  },
+  {
+    "id": 19,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_8931804.jpg",
+    "expr": "a black boat on the water",
+    "gt_box": [
+      0.224,
+      0.452,
+      0.737,
+      0.57
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_3616089.jpg"
+  },
+  {
+    "id": 20,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_2631184.jpg",
+    "expr": "a guitar in the mans hand",
+    "gt_box": [
+      0.23,
+      0.333,
+      0.527,
+      0.506
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_1543067.jpg"
+  },
+  {
+    "id": 21,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_1545897.jpg",
+    "expr": "a colorful poster of a bear",
+    "gt_box": [
+      0.853,
+      0.293,
+      0.999,
+      0.703
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_4106298.jpg"
+  },
+  {
+    "id": 22,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_1675017.jpg",
+    "expr": "a boy in a white and black soccer uniform kicking a soccer ball",
+    "gt_box": [
+      0.418,
+      0.319,
+      0.577,
+      0.657
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_3903338.jpg"
+  },
+  {
+    "id": 23,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_8719786.jpg",
+    "expr": "a man wearing a black shirt and blue jeans carrying a black bag",
+    "gt_box": [
+      0.72,
+      0.369,
+      0.899,
+      0.925
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_10689234.jpg"
+  },
+  {
+    "id": 24,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_10810958.jpg",
+    "expr": "a woman wearing a white shirt",
+    "gt_box": [
+      0.477,
+      0.659,
+      0.569,
+      0.879
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_6466407.jpg"
+  },
+  {
+    "id": 25,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_6982742.jpg",
+    "expr": "a group of people in white shirts and black ties",
+    "gt_box": [
+      0.154,
+      0.315,
+      0.794,
+      0.795
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_9385265.jpg"
+  },
+  {
+    "id": 26,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_8484512.jpg",
+    "expr": "a woman in a white shirt covered in red paint",
+    "gt_box": [
+      0.051,
+      0.274,
+      0.831,
+      0.999
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_633174.jpg"
+  },
+  {
+    "id": 27,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_6327710.jpg",
+    "expr": "a woman in a blue shirt and straw hat",
+    "gt_box": [
+      0.207,
+      0.451,
+      0.525,
+      0.989
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_8493976.jpg"
+  },
+  {
+    "id": 28,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_4626693.jpg",
+    "expr": "a tv screen with a cartoon picture on it",
+    "gt_box": [
+      0.361,
+      0.023,
+      0.542,
+      0.209
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_2930550.jpg"
+  },
+  {
+    "id": 29,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_3374375.jpg",
+    "expr": "a man in a blue shirt and black pants",
+    "gt_box": [
+      0.325,
+      0.48,
+      0.453,
+      0.835
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_400855.jpg"
+  },
+  {
+    "id": 30,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_10611679.jpg",
+    "expr": "the top of a palm tree",
+    "gt_box": [
+      0.0,
+      0.0,
+      0.329,
+      0.287
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_1565200.jpg"
+  },
+  {
+    "id": 31,
+    "target_path": "./MIG-Bench/images/group_grounding/sa_5166280.jpg",
+    "expr": "a blue dress with a white and blue design",
+    "gt_box": [
+      0.099,
+      0.575,
+      0.865,
+      0.999
+    ],
+    "distractor_path": "./MIG-Bench/images/group_grounding/sa_3379771.jpg"
+  }
+]

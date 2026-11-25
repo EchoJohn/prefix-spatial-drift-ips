@@ -1,0 +1,76 @@
+{
+  "free_box": {
+    "C0_target_only": {
+      "n": 32,
+      "parse_rate": 1.0,
+      "overflow_x_rate": 0.0,
+      "overflow_y_rate": 0.0,
+      "acc_at_0.5": 0.65625,
+      "mean_iou": 0.5930870879515526,
+      "unclipped_mean_dx_vs_C0": 0.0,
+      "unclipped_mean_dy_vs_C0": 0.0,
+      "mean_in_tokens": 1843.96875
+    },
+    "C1_small_prefix": {
+      "n": 32,
+      "parse_rate": 1.0,
+      "overflow_x_rate": 0.0,
+      "overflow_y_rate": 0.0,
+      "acc_at_0.5": 0.46875,
+      "mean_iou": 0.4546540309934442,
+      "unclipped_mean_dx_vs_C0": 0.011187500000000001,
+      "unclipped_mean_dy_vs_C0": 0.0037968750000000086,
+      "mean_in_tokens": 2115.96875
+    },
+    "C2_large_prefix": {
+      "n": 32,
+      "parse_rate": 1.0,
+      "overflow_x_rate": 0.0,
+      "overflow_y_rate": 0.0,
+      "acc_at_0.5": 0.46875,
+      "mean_iou": 0.4565034476533926,
+      "unclipped_mean_dx_vs_C0": 0.01778124999999999,
+      "unclipped_mean_dy_vs_C0": 0.024000000000000007,
+      "mean_in_tokens": 3139.96875
+    },
+    "C3_large_suffix": {
+      "n": 32,
+      "parse_rate": 1.0,
+      "overflow_x_rate": 0.0,
+      "overflow_y_rate": 0.0,
+      "acc_at_0.5": 0.53125,
+      "mean_iou": 0.490244607076805,
+      "unclipped_mean_dx_vs_C0": 0.0011093749999999888,
+      "unclipped_mean_dy_vs_C0": -0.03251562499999999,
+      "mean_in_tokens": 3139.96875
+    }
+  },
+  "som_selection": {
+    "C0_target_only": {
+      "n": 32,
+      "sel_acc": 0.8125
+    },
+    "C1_small_prefix": {
+      "n": 32,
+      "sel_acc": 0.8125
+    },
+    "C2_large_prefix": {
+      "n": 32,
+      "sel_acc": 0.8125
+    },
+    "C3_large_suffix": {
+      "n": 32,
+      "sel_acc": 0.8125
+    }
+  },
+  "stats": {
+    "miou_C2_vs_C0_diff": -0.13658364029816006,
+    "miou_C2_vs_C0_p": 0.0008307070066870031,
+    "miou_C2_vs_C3_diff": -0.033741159423412395,
+    "miou_C2_vs_C3_p": 0.19080423740150576,
+    "dy_C2_minus_C0_mean": 0.024000000000000007,
+    "dy_C2_minus_C0_p": 0.022526539949545822,
+    "dy_C2_minus_C3_mean": 0.056515625,
+    "dy_C2_minus_C3_p": 6.636634978948043e-05
+  }
+}

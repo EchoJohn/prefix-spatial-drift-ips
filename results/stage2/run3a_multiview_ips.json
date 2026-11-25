@@ -1,0 +1,911 @@
+{
+  "summary": {
+    "Joint": {
+      "n": 32,
+      "acc_at_0.5": 0.0,
+      "mean_iou": 0.12086403355854411
+    },
+    "Target_First": {
+      "n": 32,
+      "acc_at_0.5": 0.0625,
+      "mean_iou": 0.16070897668968995
+    },
+    "Text_Bridge": {
+      "n": 32,
+      "acc_at_0.5": 0.34375,
+      "mean_iou": 0.32457812335147807
+    },
+    "IPS_Ours": {
+      "n": 32,
+      "acc_at_0.5": 0.40625,
+      "mean_iou": 0.3676964045537038
+    },
+    "IPS_Ours_MirrorView1": {
+      "n": 32,
+      "acc_at_0.5": 0.40625,
+      "mean_iou": 0.3809089172184841
+    },
+    "IPS_decomposition": {
+      "proposal_recall_at_0.5": 0.5625,
+      "sel_acc_given_recalled": 0.7222222222222222,
+      "mean_num_proposals": 3.59375,
+      "fallback_used": 0,
+      "mirror_same_candidate_rate": 0.84375,
+      "mirror_mean_self_iou": 0.8612709407710194
+    }
+  },
+  "details": {
+    "Joint": [
+      {
+        "id": 0,
+        "iou": 0.023304082358588798,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [230, 54, 267, 189]}\n]\n```"
+      },
+      {
+        "id": 1,
+        "iou": 0.3710249906910289,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 75, 391, 246]}\n]\n```"
+      },
+      {
+        "id": 2,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [174, 138, 209, 165]}\n]\n```"
+      },
+      {
+        "id": 3,
+        "iou": 0.3945417792995157,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [168, 109, 234, 205]}\n]\n```"
+      },
+      {
+        "id": 4,
+        "iou": 0.125502868212911,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [168, 103, 245, 279]}\n]\n```"
+      },
+      {
+        "id": 5,
+        "iou": 0.2526331941193114,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [198, 256, 270, 345]}\n```"
+      },
+      {
+        "id": 6,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [187, 60, 345, 198]}\n```"
+      },
+      {
+        "id": 7,
+        "iou": 0.3171185130551888,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [134, 98, 250, 364]}\n]\n```"
+      },
+      {
+        "id": 8,
+        "iou": 0.19212499067760969,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [168, 105, 234, 179]}\n]\n```"
+      },
+      {
+        "id": 9,
+        "iou": 0.055943475883347145,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [256, 140, 391, 287]}\n]\n```"
+      },
+      {
+        "id": 10,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [108, 143, 175, 196]}\n]\n```"
+      },
+      {
+        "id": 11,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [305, 174, 468, 336]}\n]\n```"
+      },
+      {
+        "id": 12,
+        "iou": 0.04973428498486783,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [145, 106, 237, 208]}\n]\n```"
+      },
+      {
+        "id": 13,
+        "iou": 0.2590149476057886,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [116, 245, 230, 378]}\n```"
+      },
+      {
+        "id": 14,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [168, 190, 345, 270]}\n]\n```"
+      },
+      {
+        "id": 15,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 106, 345, 147]}\n]\n```"
+      },
+      {
+        "id": 16,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [304, 56, 387, 94]}\n]\n```"
+      },
+      {
+        "id": 17,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [304, 18, 476, 159]}\n]\n```"
+      },
+      {
+        "id": 18,
+        "iou": 0.035950345521907845,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [304, 108, 476, 259]}\n]\n```"
+      },
+      {
+        "id": 19,
+        "iou": 0.16495070661511002,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [145, 206, 391, 415]}\n]\n```"
+      },
+      {
+        "id": 20,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [340, 56, 387, 129]}\n]\n```"
+      },
+      {
+        "id": 21,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [278, 304, 356, 391]}\n]\n```"
+      },
+      {
+        "id": 22,
+        "iou": 0.11635729614186553,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 145, 367, 209]}\n]\n```"
+      },
+      {
+        "id": 23,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 164, 359, 197]}\n]\n```"
+      },
+      {
+        "id": 24,
+        "iou": 0.050569090438280784,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [164, 308, 257, 392]}\n]\n```"
+      },
+      {
+        "id": 25,
+        "iou": 0.3057125298758264,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [204, 38, 356, 331]}\n]\n```"
+      },
+      {
+        "id": 26,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [109, 156, 178, 340]}\n]\n```"
+      },
+      {
+        "id": 27,
+        "iou": 0.20052803004253986,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [168, 170, 243, 295]}\n```"
+      },
+      {
+        "id": 28,
+        "iou": 0.1017752867772797,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [245, 160, 307, 228]}\n]\n```"
+      },
+      {
+        "id": 29,
+        "iou": 0.4702856257077197,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [230, 145, 278, 206]}\n]\n```"
+      },
+      {
+        "id": 30,
+        "iou": 0.3805770358647237,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [168, 109, 243, 205]}\n```"
+      },
+      {
+        "id": 31,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [208, 134, 256, 179]}\n```"
+      }
+    ],
+    "Target_First": [
+      {
+        "id": 0,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [304, 75, 368, 190]}\n]\n```"
+      },
+      {
+        "id": 1,
+        "iou": 0.803542037439456,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 164, 379, 250]}\n]\n```"
+      },
+      {
+        "id": 2,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 254, 367, 319], \"label\": \"object marked with the red bounding box in Image 2\"}\n]\n```"
+      },
+      {
+        "id": 3,
+        "iou": 0.3861584611132335,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [194, 130, 225, 206]}\n]\n```"
+      },
+      {
+        "id": 4,
+        "iou": 0.2386034794307344,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [165, 108, 217, 234]}\n]\n```"
+      },
+      {
+        "id": 5,
+        "iou": 0.19124587660785314,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [198, 304, 356, 476]}\n```"
+      },
+      {
+        "id": 6,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [304, 158, 391, 267]}\n```"
+      },
+      {
+        "id": 7,
+        "iou": 0.49303279480540196,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [108, 34, 275, 364]}\n]\n```"
+      },
+      {
+        "id": 8,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [304, 156, 378, 219]}\n]\n```"
+      },
+      {
+        "id": 9,
+        "iou": 0.4542481585180134,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [258, 273, 340, 326], \"label\": \"object marked with the red bounding box in Image 2\"}\n]\n```"
+      },
+      {
+        "id": 10,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [108, 194, 153, 267]}\n]\n```"
+      },
+      {
+        "id": 11,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [304, 256, 387, 309]}\n]\n```"
+      },
+      {
+        "id": 12,
+        "iou": 0.024493162594272373,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [164, 135, 209, 207]}\n]\n```"
+      },
+      {
+        "id": 13,
+        "iou": 0.2400467656783765,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [168, 247, 259, 350]}\n]\n```"
+      },
+      {
+        "id": 14,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [194, 305, 306, 378]}\n]\n```"
+      },
+      {
+        "id": 15,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 145, 367, 190]}\n]\n```"
+      },
+      {
+        "id": 16,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 1, 405, 76]}\n]\n```"
+      },
+      {
+        "id": 17,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [304, 198, 476, 358]}\n]\n```"
+      },
+      {
+        "id": 18,
+        "iou": 0.18434161775240732,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [304, 56, 420, 208]}\n]\n```"
+      },
+      {
+        "id": 19,
+        "iou": 0.32135906509172724,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [204, 308, 397, 446]}\n]\n```"
+      },
+      {
+        "id": 20,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [340, 105, 367, 138]}\n]\n```"
+      },
+      {
+        "id": 21,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 369, 357, 418], \"label\": \"object marked with the red bounding box in Image 2\"}\n]\n```"
+      },
+      {
+        "id": 22,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [340, 156, 378, 219]}\n]\n```"
+      },
+      {
+        "id": 23,
+        "iou": 0.43564262849137964,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 245, 367, 309]}\n]\n```"
+      },
+      {
+        "id": 24,
+        "iou": 0.05507690409544898,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [165, 308, 247, 390]}\n]\n```"
+      },
+      {
+        "id": 25,
+        "iou": 0.3770984509048853,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [184, 30, 357, 364]}\n]\n```"
+      },
+      {
+        "id": 26,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [134, 108, 256, 379]}\n]\n```"
+      },
+      {
+        "id": 27,
+        "iou": 0.6067085791851516,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [194, 156, 278, 280]}\n]\n```"
+      },
+      {
+        "id": 28,
+        "iou": 0.06617563852109176,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [230, 245, 308, 306], \"label\": \"object marked with the red bounding box in Image 2\"}\n]\n```"
+      },
+      {
+        "id": 29,
+        "iou": 0.05739388877110613,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [254, 160, 307, 289], \"label\": \"object marked with the red bounding box in Image 2\"}\n]\n```"
+      },
+      {
+        "id": 30,
+        "iou": 0.20751974506953916,
+        "parsed": true,
+        "raw": "```json\n[\n\t{\"bbox_2d\": [174, 165, 238, 290]}\n]\n```"
+      },
+      {
+        "id": 31,
+        "iou": 0.0,
+        "parsed": true,
+        "raw": "```json\n{\"bbox_2d\": [248, 139, 290, 205]}\n```"
+      }
+    ],
+    "Text_Bridge": [
+      {
+        "id": 0,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Chef's apron, red, white stripes, black text.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 54, 367, 129], \"label\": \"\\\"Chef's apron, red, white stripes, black text.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 1,
+        "iou": 0.852115898977449,
+        "parsed": true,
+        "desc": "Man wearing gray shirt and glasses.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [308, 165, 379, 254], \"label\": \"\\\"Man wearing gray shirt and glasses.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 2,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Basketball, orange, textured surface.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [70, 96, 83, 108], \"label\": \"\\\"Basketball, orange, textured surface.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 3,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Person, wearing black shorts and blue shoes.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [167, 120, 185, 174], \"label\": \"\\\"Person, wearing black shorts and blue shoes.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 4,
+        "iou": 0.602296807913402,
+        "parsed": true,
+        "desc": "Person wearing white shirt and black pants.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [156, 109, 183, 174], \"label\": \"\\\"Person wearing white shirt and black pants.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 5,
+        "iou": 0.11768257851346639,
+        "parsed": true,
+        "desc": "Door, white, rectangular, framed.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [230, 247, 268, 359], \"label\": \"\\\"Door, white, rectangular, framed.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 6,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Basketball hoop, red, netted structure.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [67, 70, 158, 183], \"label\": \"\\\"Basketball hoop, red, netted structure.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 7,
+        "iou": 0.858191161355684,
+        "parsed": true,
+        "desc": "Person wearing dark clothing, standing near sink.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [174, 0, 325, 252]}\n]\n```"
+      },
+      {
+        "id": 8,
+        "iou": 0.3565022500228163,
+        "parsed": true,
+        "desc": "Sink faucet, silver, curved design.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [170, 73, 194, 125], \"label\": \"\\\"Sink faucet, silver, curved design.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 9,
+        "iou": 0.6515526883830444,
+        "parsed": true,
+        "desc": "White meatballs, round, uniform size.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [260, 274, 328, 295], \"label\": \"\\\"White meatballs, round, uniform size.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 10,
+        "iou": 0.20663880670249504,
+        "parsed": true,
+        "desc": "Yellow bowl with green handle on counter.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [108, 73, 126, 84], \"label\": \"\\\"Yellow bowl with green handle on counter.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 11,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Glass lid, red handle, transparent surface.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [86, 140, 117, 175], \"label\": \"\\\"Glass lid, red handle, transparent surface.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 12,
+        "iou": 0.05015784577899491,
+        "parsed": true,
+        "desc": "White container with blue label, cylindrical shape.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [156, 140, 193, 207], \"label\": \"\\\"White container with blue label, cylindrical shape.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 13,
+        "iou": 0.8014731553202484,
+        "parsed": true,
+        "desc": "Small white rectangular object with black handle.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [165, 308, 264, 410], \"label\": \"\\\"Small white rectangular object with black handle.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 14,
+        "iou": 0.2795791997548649,
+        "parsed": true,
+        "desc": "Celery stalk, green, long and slender.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [14, 93, 30, 105], \"label\": \"\\\"Celery stalk, green, long and slender.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 15,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Digital clock, white frame, black display.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [168, 53, 174, 60], \"label\": \"\\\"Digital clock, white frame, black display.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 16,
+        "iou": 0.0820485774676101,
+        "parsed": true,
+        "desc": "Stainless steel microwave oven mounted above stove.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [174, 0, 205, 36], \"label\": \"\\\"Stainless steel microwave oven mounted above stove.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 17,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Television, black, rectangular, screen visible.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [375, 149, 448, 206], \"label\": \"\\\"Television, black, rectangular, screen visible.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 18,
+        "iou": 0.1680707453066457,
+        "parsed": true,
+        "desc": "Stainless steel electric stove with digital display and black knobs.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [270, 85, 394, 216], \"label\": \"\\\"Stainless steel electric stove with digital display and black knobs.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 19,
+        "iou": 0.4317269287000075,
+        "parsed": true,
+        "desc": "Silver pot with white contents being stirred.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [368, 319, 447, 405], \"label\": \"\\\"Silver pot with white contents being stirred.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 20,
+        "iou": 0.8232210520226825,
+        "parsed": true,
+        "desc": "Chef's uniform white and black striped.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [224, 30, 315, 278], \"label\": \"\\\"Chef's uniform white and black striped.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 21,
+        "iou": 0.06362125198660874,
+        "parsed": true,
+        "desc": "Knife, black, sharp blade, silver handle.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [270, 143, 286, 152], \"label\": \"\\\"Knife, black, sharp blade, silver handle.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 22,
+        "iou": 0.5509580227625348,
+        "parsed": true,
+        "desc": "Yellow bottle with white cap, likely oil or sauce.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [290, 145, 316, 187], \"label\": \"\\\"Yellow bottle with white cap, likely oil or sauce.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 23,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Small white bowl on countertop.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [406, 193, 448, 215], \"label\": \"\\\"Small white bowl on countertop.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 24,
+        "iou": 0.8431172385061411,
+        "parsed": true,
+        "desc": "Yellow bottle with white cap, likely oil or sauce.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [163, 259, 194, 320], \"label\": \"\\\"Yellow bottle with white cap, likely oil or sauce.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 25,
+        "iou": 0.6622761424237047,
+        "parsed": true,
+        "desc": "Chef's uniform white shirt black pants.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [190, 3, 274, 156], \"label\": \"\\\"Chef's uniform white shirt black pants.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 26,
+        "iou": 0.3251151122356732,
+        "parsed": true,
+        "desc": "Man holding camera on tripod, wearing black shorts and shirt.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [273, 59, 340, 168], \"label\": \"\\\"Man holding camera on tripod, wearing black shorts and shirt.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 27,
+        "iou": 0.8337158968807591,
+        "parsed": true,
+        "desc": "Wooden chair, light brown, simple design.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [208, 163, 295, 274], \"label\": \"\\\"Wooden chair, light brown, simple design.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 28,
+        "iou": 0.6485316479973704,
+        "parsed": true,
+        "desc": "Yellow plush Pikachu toy sitting on desk.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [224, 193, 260, 247], \"label\": \"\\\"Yellow plush Pikachu toy sitting on desk.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 29,
+        "iou": 0.17790693823509568,
+        "parsed": true,
+        "desc": "Small rectangular box, green and white, possibly a gift or product packaging.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [248, 143, 305, 216], \"label\": \"\\\"Small rectangular box, green and white, possibly a gift or product packaging.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 30,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Plush rabbit toy, white, pink ears, red collar.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [0, 227, 34, 298], \"label\": \"\\\"Plush rabbit toy, white, pink ears, red collar.\\\"\"}\n]\n```"
+      },
+      {
+        "id": 31,
+        "iou": 0.0,
+        "parsed": true,
+        "desc": "Small green toy figure, possibly a character.",
+        "raw": "```json\n[\n\t{\"bbox_2d\": [206, 157, 243, 218], \"label\": \"\\\"Small green toy figure, possibly a character.\\\"\"}\n]\n```"
+      }
+    ],
+    "IPS_Ours": [
+      {
+        "id": 0,
+        "iou": 0.0,
+        "cat": "person",
+        "n_cands": 6,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 1,
+        "iou": 0.5664477330038005,
+        "cat": "person",
+        "n_cands": 3,
+        "recalled": true,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 2,
+        "iou": 0.43998119358093357,
+        "cat": "basketball",
+        "n_cands": 1,
+        "recalled": false,
+        "iou_mirror": 0.43998119358093357
+      },
+      {
+        "id": 3,
+        "iou": 0.5041267593103091,
+        "cat": "person",
+        "n_cands": 2,
+        "recalled": true,
+        "iou_mirror": 0.5041267593103091
+      },
+      {
+        "id": 4,
+        "iou": 0.47511717916339014,
+        "cat": "person",
+        "n_cands": 3,
+        "recalled": false,
+        "iou_mirror": 0.47511717916339014
+      },
+      {
+        "id": 5,
+        "iou": 0.49971832902570307,
+        "cat": "door",
+        "n_cands": 2,
+        "recalled": false,
+        "iou_mirror": 0.49971832902570307
+      },
+      {
+        "id": 6,
+        "iou": 0.0,
+        "cat": "basket",
+        "n_cands": 2,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 7,
+        "iou": 0.9387038298562733,
+        "cat": "person",
+        "n_cands": 1,
+        "recalled": true,
+        "iou_mirror": 0.9387038298562733
+      },
+      {
+        "id": 8,
+        "iou": 0.5651723738909579,
+        "cat": "faucet",
+        "n_cands": 1,
+        "recalled": true,
+        "iou_mirror": 0.5651723738909579
+      },
+      {
+        "id": 9,
+        "iou": 0.7115428476166777,
+        "cat": "food",
+        "n_cands": 6,
+        "recalled": true,
+        "iou_mirror": 0.7115428476166777
+      },
+      {
+        "id": 10,
+        "iou": 0.0,
+        "cat": "bowl",
+        "n_cands": 6,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 11,
+        "iou": 0.0,
+        "cat": "pan",
+        "n_cands": 1,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 12,
+        "iou": 0.0,
+        "cat": "bottle",
+        "n_cands": 6,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 13,
+        "iou": 0.3147743388437073,
+        "cat": "box",
+        "n_cands": 4,
+        "recalled": false,
+        "iou_mirror": 0.3147743388437073
+      },
+      {
+        "id": 14,
+        "iou": 0.0,
+        "cat": "vegetable",
+        "n_cands": 4,
+        "recalled": true,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 15,
+        "iou": 0.0,
+        "cat": "bottle",
+        "n_cands": 6,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 16,
+        "iou": 0.9625307668729043,
+        "cat": "microwave",
+        "n_cands": 1,
+        "recalled": true,
+        "iou_mirror": 0.9625307668729043
+      },
+      {
+        "id": 17,
+        "iou": 0.8675769238942697,
+        "cat": "tv",
+        "n_cands": 1,
+        "recalled": true,
+        "iou_mirror": 0.8675769238942697
+      },
+      {
+        "id": 18,
+        "iou": 0.21482310884052624,
+        "cat": "stove",
+        "n_cands": 3,
+        "recalled": true,
+        "iou_mirror": 0.21482310884052624
+      },
+      {
+        "id": 19,
+        "iou": 0.3368950872529729,
+        "cat": "pot",
+        "n_cands": 4,
+        "recalled": false,
+        "iou_mirror": 0.3368950872529729
+      },
+      {
+        "id": 20,
+        "iou": 0.7550707491111205,
+        "cat": "person",
+        "n_cands": 3,
+        "recalled": true,
+        "iou_mirror": 0.7550707491111205
+      },
+      {
+        "id": 21,
+        "iou": 0.0,
+        "cat": "knife spoon",
+        "n_cands": 6,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 22,
+        "iou": 0.5751554821946601,
+        "cat": "bottle",
+        "n_cands": 6,
+        "recalled": true,
+        "iou_mirror": 0.5751554821946601
+      },
+      {
+        "id": 23,
+        "iou": 0.0,
+        "cat": "bowl",
+        "n_cands": 4,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 24,
+        "iou": 0.7026536234820417,
+        "cat": "bottle",
+        "n_cands": 6,
+        "recalled": true,
+        "iou_mirror": 0.7026536234820417
+      },
+      {
+        "id": 25,
+        "iou": 0.8651722324898377,
+        "cat": "person",
+        "n_cands": 2,
+        "recalled": true,
+        "iou_mirror": 0.8651722324898377
+      },
+      {
+        "id": 26,
+        "iou": 0.0,
+        "cat": "person",
+        "n_cands": 4,
+        "recalled": true,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 27,
+        "iou": 0.5784364467157187,
+        "cat": "chair",
+        "n_cands": 2,
+        "recalled": true,
+        "iou_mirror": 0.8856004547052811
+      },
+      {
+        "id": 28,
+        "iou": 0.5402103555727464,
+        "cat": "toy",
+        "n_cands": 2,
+        "recalled": true,
+        "iou_mirror": 0.5402103555727464
+      },
+      {
+        "id": 29,
+        "iou": 0.0,
+        "cat": "phone",
+        "n_cands": 6,
+        "recalled": false,
+        "iou_mirror": 0.0
+      },
+      {
+        "id": 30,
+        "iou": 0.0,
+        "cat": "rabbit",
+        "n_cands": 6,
+        "recalled": true,
+        "iou_mirror": 0.6820841302872066
+      },
+      {
+        "id": 31,
+        "iou": 0.3521755849999711,
+        "cat": "figurine",
+        "n_cands": 5,
+        "recalled": true,
+        "iou_mirror": 0.3521755849999711
+      }
+    ]
+  }
+}

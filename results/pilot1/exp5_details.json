@@ -1,0 +1,751 @@
+{
+  "gg_joint_unc": [
+    {
+      "sample_id": 0,
+      "img_ok": true,
+      "iou": 0.4221193537069043,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw": "Image 1: [98, 105, 176, 168]"
+    },
+    {
+      "sample_id": 1,
+      "img_ok": false,
+      "iou": 0.0,
+      "pred_idx": -1,
+      "gt_idx": 0,
+      "raw": "None of the images contain a large building with a clock tower."
+    },
+    {
+      "sample_id": 2,
+      "img_ok": true,
+      "iou": 0.0,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw": "Image 1: [160, 195, 173, 228]"
+    },
+    {
+      "sample_id": 3,
+      "img_ok": true,
+      "iou": 0.2551079664718182,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw": "Image 1: [205, 106, 278, 190]"
+    },
+    {
+      "sample_id": 4,
+      "img_ok": true,
+      "iou": 0.07874000000000002,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw": "Image 1: [0, 0, 504, 336]"
+    },
+    {
+      "sample_id": 5,
+      "img_ok": true,
+      "iou": 0.6576820000000001,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw": "Image 1: [0, 0, 476, 364]"
+    },
+    {
+      "sample_id": 6,
+      "img_ok": true,
+      "iou": 0.1833152846489091,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw": "Image 2: [0, 105, 391, 276]"
+    },
+    {
+      "sample_id": 7,
+      "img_ok": true,
+      "iou": 0.1907462510473751,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw": "Image 2: [105, 0, 363, 392]"
+    },
+    {
+      "sample_id": 8,
+      "img_ok": true,
+      "iou": 0.18390000000000006,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw": "Image 2: [0, 0, 504, 336]"
+    },
+    {
+      "sample_id": 9,
+      "img_ok": true,
+      "iou": 0.05979516496350363,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw": "Image 2: [105, 68, 379, 332]"
+    },
+    {
+      "sample_id": 10,
+      "img_ok": true,
+      "iou": 0.841158,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw": "Image 2: [0, 0, 504, 364]"
+    },
+    {
+      "sample_id": 11,
+      "img_ok": true,
+      "iou": 0.14248854604007832,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw": "Image 2: [105, 267, 289, 332]"
+    },
+    {
+      "sample_id": 12,
+      "img_ok": false,
+      "iou": 0.0,
+      "pred_idx": -1,
+      "gt_idx": 2,
+      "raw": "None of the images contain a brown awning over a restaurant."
+    },
+    {
+      "sample_id": 13,
+      "img_ok": true,
+      "iou": 0.18344682082427716,
+      "pred_idx": 2,
+      "gt_idx": 2,
+      "raw": "Image 3: [105, 267, 336, 498]"
+    },
+    {
+      "sample_id": 14,
+      "img_ok": true,
+      "iou": 0.0,
+      "pred_idx": 2,
+      "gt_idx": 2,
+      "raw": "Image 3: [256, 270, 308, 390]"
+    },
+    {
+      "sample_id": 15,
+      "img_ok": true,
+      "iou": 0.8844479999999999,
+      "pred_idx": 2,
+      "gt_idx": 2,
+      "raw": "Image 3: [0, 0, 504, 336]"
+    },
+    {
+      "sample_id": 16,
+      "img_ok": false,
+      "iou": 0.0,
+      "pred_idx": 3,
+      "gt_idx": 2,
+      "raw": "Image 4: [0, 158, 167, 252]"
+    },
+    {
+      "sample_id": 17,
+      "img_ok": true,
+      "iou": 0.30784515203775253,
+      "pred_idx": 2,
+      "gt_idx": 2,
+      "raw": "Image 3: [0, 0, 504, 336]"
+    },
+    {
+      "sample_id": 18,
+      "img_ok": true,
+      "iou": 0.0,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw": "Image 4: [205, 168, 279, 208]"
+    },
+    {
+      "sample_id": 19,
+      "img_ok": true,
+      "iou": 0.687735,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw": "Image 4: [0, 0, 336, 504]"
+    },
+    {
+      "sample_id": 20,
+      "img_ok": true,
+      "iou": 0.2822938516624041,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw": "Image 4: [0, 0, 391, 276]"
+    },
+    {
+      "sample_id": 21,
+      "img_ok": true,
+      "iou": 0.0,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw": "Image 4: [205, 267, 248, 391],"
+    },
+    {
+      "sample_id": 22,
+      "img_ok": true,
+      "iou": 0.2796451680465893,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw": "Image 4: [0, 256, 476, 392]"
+    },
+    {
+      "sample_id": 23,
+      "img_ok": true,
+      "iou": 0.0,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw": "Image 4: [250, 268, 307, 391]"
+    }
+  ],
+  "gg_route_iso": [
+    {
+      "sample_id": 0,
+      "img_ok": true,
+      "iou": 0.6807477627385369,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw_r": "1",
+      "raw_box": "[108,134,195,196]"
+    },
+    {
+      "sample_id": 1,
+      "img_ok": true,
+      "iou": 0.4056272909698997,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw_r": "1",
+      "raw_box": "[0, 34, 364, 195]"
+    },
+    {
+      "sample_id": 2,
+      "img_ok": false,
+      "iou": 0.0,
+      "pred_idx": 2,
+      "gt_idx": 0,
+      "raw_r": "3",
+      "raw_box": "[308,94,335,167]"
+    },
+    {
+      "sample_id": 3,
+      "img_ok": true,
+      "iou": 0.0,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw_r": "1",
+      "raw_box": "[308, 76, 349, 157]"
+    },
+    {
+      "sample_id": 4,
+      "img_ok": true,
+      "iou": 0.0,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw_r": "1",
+      "raw_box": "[103, 178, 114, 190]"
+    },
+    {
+      "sample_id": 5,
+      "img_ok": true,
+      "iou": 0.6576820000000001,
+      "pred_idx": 0,
+      "gt_idx": 0,
+      "raw_r": "1",
+      "raw_box": "[0, 0, 448, 336]"
+    },
+    {
+      "sample_id": 6,
+      "img_ok": true,
+      "iou": 0.7295214213420874,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw_r": "2",
+      "raw_box": "[0,84,135,196]"
+    },
+    {
+      "sample_id": 7,
+      "img_ok": true,
+      "iou": 0.43908846517917527,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw_r": "2",
+      "raw_box": "[60, 0, 234, 357]"
+    },
+    {
+      "sample_id": 8,
+      "img_ok": true,
+      "iou": 0.2732871408262612,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw_r": "2",
+      "raw_box": "[30, 0, 364, 278]"
+    },
+    {
+      "sample_id": 9,
+      "img_ok": true,
+      "iou": 0.0458675117581187,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw_r": "2",
+      "raw_box": "[50, 26, 354, 308]"
+    },
+    {
+      "sample_id": 10,
+      "img_ok": true,
+      "iou": 0.6256096321161011,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw_r": "2",
+      "raw_box": "[0, 68, 475, 308]"
+    },
+    {
+      "sample_id": 11,
+      "img_ok": true,
+      "iou": 0.6504174933444506,
+      "pred_idx": 1,
+      "gt_idx": 1,
+      "raw_r": "2",
+      "raw_box": "[30, 189, 245, 306]"
+    },
+    {
+      "sample_id": 12,
+      "img_ok": false,
+      "iou": 0.0,
+      "pred_idx": 1,
+      "gt_idx": 2,
+      "raw_r": "2",
+      "raw_box": "[0, 0, 420, 308]"
+    },
+    {
+      "sample_id": 13,
+      "img_ok": true,
+      "iou": 0.23192959644744074,
+      "pred_idx": 2,
+      "gt_idx": 2,
+      "raw_r": "3",
+      "raw_box": "[104, 235, 287, 392]"
+    },
+    {
+      "sample_id": 14,
+      "img_ok": true,
+      "iou": 0.22985654153844018,
+      "pred_idx": 2,
+      "gt_idx": 2,
+      "raw_r": "3",
+      "raw_box": "[305,164,347,258]"
+    },
+    {
+      "sample_id": 15,
+      "img_ok": true,
+      "iou": 0.663336,
+      "pred_idx": 2,
+      "gt_idx": 2,
+      "raw_r": "3",
+      "raw_box": "[0, 0, 392, 504]"
+    },
+    {
+      "sample_id": 16,
+      "img_ok": false,
+      "iou": 0.0,
+      "pred_idx": 3,
+      "gt_idx": 2,
+      "raw_r": "4",
+      "raw_box": "[405, 0, 476, 198]"
+    },
+    {
+      "sample_id": 17,
+      "img_ok": true,
+      "iou": 0.9882417777777776,
+      "pred_idx": 2,
+      "gt_idx": 2,
+      "raw_r": "3",
+      "raw_box": "[0,196,336,476]"
+    },
+    {
+      "sample_id": 18,
+      "img_ok": true,
+      "iou": 0.864601478409492,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw_r": "4",
+      "raw_box": "[304,159,420,200]"
+    },
+    {
+      "sample_id": 19,
+      "img_ok": true,
+      "iou": 0.7595361368847681,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw_r": "4",
+      "raw_box": "[0,48,336,447]"
+    },
+    {
+      "sample_id": 20,
+      "img_ok": true,
+      "iou": 0.7571791967333606,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw_r": "4",
+      "raw_box": "[108,69,345,224]"
+    },
+    {
+      "sample_id": 21,
+      "img_ok": true,
+      "iou": 0.3908731842964856,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw_r": "4",
+      "raw_box": "[138,309,186,415]"
+    },
+    {
+      "sample_id": 22,
+      "img_ok": true,
+      "iou": 0.29904,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw_r": "4",
+      "raw_box": "[0, 164, 392, 448]"
+    },
+    {
+      "sample_id": 23,
+      "img_ok": true,
+      "iou": 0.39828908861066364,
+      "pred_idx": 3,
+      "gt_idx": 3,
+      "raw_r": "4",
+      "raw_box": "[184,169,250,267]"
+    }
+  ],
+  "mv_rich_sb": [
+    {
+      "sample_id": 0,
+      "pred_box": [
+        0.6875,
+        0.17857142857142858,
+        0.8459821428571429,
+        0.6547619047619048
+      ],
+      "gt_box": [
+        0.443,
+        0.247,
+        0.522,
+        0.395
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the person wearing a white chef's coat and black pants standing near the stove in Image 2.",
+      "raw": "[308,45,379,165]"
+    },
+    {
+      "sample_id": 1,
+      "pred_box": [
+        0.6875,
+        0.36830357142857145,
+        0.8459821428571429,
+        0.5669642857142857
+      ],
+      "gt_box": [
+        0.691,
+        0.381,
+        0.855,
+        0.571
+      ],
+      "iou": 0.852115898977449,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the man on the right side of Image 2, who is wearing a gray shirt and has a beard; he is standing",
+      "raw": "[308,165,379,254]"
+    },
+    {
+      "sample_id": 2,
+      "pred_box": [
+        0.15401785714285715,
+        0.373015873015873,
+        0.17857142857142858,
+        0.4166666666666667
+      ],
+      "gt_box": [
+        0.218,
+        0.345,
+        0.255,
+        0.416
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the basketball in Image 2, which is being held by the player's hand as they prepare to shoot.",
+      "raw": "[69,94,80,105]"
+    },
+    {
+      "sample_id": 3,
+      "pred_box": [
+        0.43080357142857145,
+        0.47619047619047616,
+        0.47767857142857145,
+        0.6944444444444444
+      ],
+      "gt_box": [
+        0.415,
+        0.426,
+        0.493,
+        0.719
+      ],
+      "iou": 0.4476526980793191,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the person wearing a gray shirt and black shorts in Image 2, who is positioned near the basketball hoop and appears to be",
+      "raw": "[193,120,214,175]"
+    },
+    {
+      "sample_id": 4,
+      "pred_box": [
+        0.3482142857142857,
+        0.43253968253968256,
+        0.40848214285714285,
+        0.6904761904761905
+      ],
+      "gt_box": [
+        0.335,
+        0.43,
+        0.424,
+        0.72
+      ],
+      "iou": 0.602296807913402,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the person standing on the basketball court in Image 2, who is wearing a white shirt and dark pants, positioned near the",
+      "raw": "[156,109,183,174]"
+    },
+    {
+      "sample_id": 5,
+      "pred_box": [
+        0.43973214285714285,
+        0.5982142857142857,
+        0.5245535714285714,
+        0.8571428571428571
+      ],
+      "gt_box": [
+        0.394,
+        0.636,
+        0.554,
+        0.902
+      ],
+      "iou": 0.40986861963238885,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the dark doorway in Image 2, which is located on the right side of the basketball hoop and appears to be surrounded by",
+      "raw": "[197,268,235,384]"
+    },
+    {
+      "sample_id": 6,
+      "pred_box": [
+        0.14955357142857142,
+        0.15401785714285715,
+        0.35267857142857145,
+        0.40848214285714285
+      ],
+      "gt_box": [
+        0.046,
+        0.447,
+        0.244,
+        0.629
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the basketball hoop in Image 2, which is positioned at the top center of the frame, with the net clearly visible and",
+      "raw": "[67,69,158,183]"
+    },
+    {
+      "sample_id": 7,
+      "pred_box": [
+        0.4017857142857143,
+        0.0,
+        0.7232142857142857,
+        1.0
+      ],
+      "gt_box": [
+        0.342,
+        0.005,
+        0.731,
+        0.994
+      ],
+      "iou": 0.818769760949769,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the person standing at the sink in Image 2, who is wearing a dark shirt and has a beard, positioned near the",
+      "raw": "[180,0,324,279]"
+    },
+    {
+      "sample_id": 8,
+      "pred_box": [
+        0.3794642857142857,
+        0.2896825396825397,
+        0.4330357142857143,
+        0.49603174603174605
+      ],
+      "gt_box": [
+        0.355,
+        0.272,
+        0.469,
+        0.544
+      ],
+      "iou": 0.3565022500228163,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the sink faucet in Image 2, which is located above the white countertop and has a blue sponge resting on it.",
+      "raw": "[170,73,194,125]"
+    },
+    {
+      "sample_id": 9,
+      "pred_box": [
+        0.5803571428571429,
+        0.6116071428571429,
+        0.7321428571428571,
+        0.6584821428571429
+      ],
+      "gt_box": [
+        0.573,
+        0.606,
+        0.741,
+        0.671
+      ],
+      "iou": 0.6515526883830444,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the cluster of white spherical objects on the countertop in Image 2, which appear to be eggs, positioned near the center",
+      "raw": "[260,274,328,295]"
+    },
+    {
+      "sample_id": 10,
+      "pred_box": [
+        0.5133928571428571,
+        0.38492063492063494,
+        0.5669642857142857,
+        0.5
+      ],
+      "gt_box": [
+        0.209,
+        0.251,
+        0.278,
+        0.362
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 is a yellow bowl, which in Image 2 can be seen on the counter near the center, surrounded by various groceries and kitchen items",
+      "raw": "[230,97,254,126]"
+    },
+    {
+      "sample_id": 11,
+      "pred_box": [
+        0.12053571428571429,
+        0.7380952380952381,
+        0.30580357142857145,
+        0.9920634920634921
+      ],
+      "gt_box": [
+        0.669,
+        0.388,
+        0.789,
+        0.515
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the black pot on the kitchen island in Image 2, which is positioned near the sink and surrounded by various items like bottles",
+      "raw": "[54, 186, 137, 250]"
+    },
+    {
+      "sample_id": 12,
+      "pred_box": null,
+      "gt_box": [
+        0.16,
+        0.715,
+        0.387,
+        0.999
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the white container with a blue label on the countertop in Image 2, which is positioned near the stove and surrounded by",
+      "raw": "[86,145,113,179,170]"
+    },
+    {
+      "sample_id": 13,
+      "pred_box": null,
+      "gt_box": [
+        0.347,
+        0.691,
+        0.587,
+        0.891
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the white rectangular box on the left side of the table in Image 2. It is positioned near the edge of the table",
+      "raw": "[168,309,264,407,255]"
+    },
+    {
+      "sample_id": 14,
+      "pred_box": null,
+      "gt_box": [
+        0.029,
+        0.363,
+        0.108,
+        0.44
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 appears to correspond to the green leafy vegetable held by the person in Image 2, which is located near the sink and stove area",
+      "raw": "There are no red-boxed objects or green leafy vegetables visible in the provided images. The question seems to be based on an incorrect premise."
+    },
+    {
+      "sample_id": 15,
+      "pred_box": [
+        0.4419642857142857,
+        0.2896825396825397,
+        0.45982142857142855,
+        0.3333333333333333
+      ],
+      "gt_box": [
+        0.309,
+        0.217,
+        0.34,
+        0.308
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 appears to be a small, rectangular item on the counter near the microwave. In Image 2, this object is located slightly to the",
+      "raw": "[198,73,206,84]"
+    },
+    {
+      "sample_id": 16,
+      "pred_box": null,
+      "gt_box": [
+        0.445,
+        0.0,
+        0.53,
+        0.122
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 is the microwave located above the stove. In Image 2, it is positioned on the upper right side of the kitchen, directly above",
+      "raw": "[203,0,234,26,203]"
+    },
+    {
+      "sample_id": 17,
+      "pred_box": null,
+      "gt_box": [
+        0.446,
+        0.0,
+        0.533,
+        0.127
+      ],
+      "iou": 0.0,
+      "desc_ctx": "The red-boxed object in Image 1 is the microwave located above the stove. In Image 2, it is positioned on the upper right side of the kitchen, directly above",
+      "raw": "[203,0,234,26,203]"
+    },
+    {
+      "sample_id": 18,
+      "pred_box": [
+        0.06696428571428571,
+        0.24107142857142858,
+        0.47767857142857145,
+        0.6138392857142857
+      ],
+      "gt_box": [
+        0.018,
+        0.272,
+        0.5,
+        0.605
+      ],
+      "iou": 0.7734022560010948,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the window in Image 2, which is located above the counter and has a dark night view outside.",
+      "raw": "[30, 108, 214, 275]"
+    },
+    {
+      "sample_id": 19,
+      "pred_box": [
+        0.6785714285714286,
+        0.3373015873015873,
+        0.9285714285714286,
+        0.8293650793650794
+      ],
+      "gt_box": [
+        0.672,
+        0.311,
+        0.862,
+        0.469
+      ],
+      "iou": 0.18744188488484784,
+      "desc_ctx": "The red-boxed object in Image 1 corresponds to the stainless steel oven with a digital display and control knobs located on the right side of the kitchen counter in Image 2.",
+      "raw": "[304,85,416,209]"
+    }
+  ]
+}

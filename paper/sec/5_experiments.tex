@@ -1,0 +1,186 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup and Integrity Controls}
+\label{sec:exp_setup}
+
+To ensure rigorous reproducibility and prevent subtle evaluation artifacts, every experiment follows five strict controls:
+(1)~\textbf{Strict Deduplication}: All exploratory and Stage~2/3 test sets are deduplicated by image path/pair; our cross-family diagnostic suite uses 32 fresh, strictly path-disjoint MIG-Bench targets paired with 32 disjoint distractor images (64 unique images, zero overlap with Pilot~1); our Route~A evaluation uses 32 strictly unique \texttt{multi\_view} pairs and 24 strictly unique \texttt{refer\_grounding} pairs.
+(2)~\textbf{Matched Output Budgets and Native Prompts}: All cross-family and Route~A experiments enforce a uniform 64-token maximum generation budget and each model's documented native coordinate format (JSON pixel \texttt{bbox\_2d} for \texttt{Qwen2.5-VL-7B}, $[0,1000]$ box tokens for \texttt{GLM-4.1V-9B}, \texttt{InternVL3-8B}, and \texttt{Migician-7B}).
+(3)~\textbf{Unclipped Geometry Logging}: Alongside clipped \texttt{Acc@0.5} and \texttt{mIoU}, we log raw parseability, zero-area rates, unclipped center shifts $(\dx, \dy)$ relative to \texttt{C0}, and raw $x/y$ overflow rates.
+(4)~\textbf{Statistical Rigor}: All paired comparisons report two-sided Wilcoxon signed-rank $p$-values and 2,000-resample bootstrap 95\% confidence intervals.
+(5)~\textbf{Hardware and Precision Transparency}: Stage~1 and Stage~2 experiments ran in \texttt{BF16} on a single NVIDIA L4 (24\,GB) GPU; Stage~3 (\texttt{Image A/B} control, unified \hips{}, and exact latency/token profiling) ran on a single Tesla T4 (15\,GB) with 4-bit NF4 LLM quantization and FP16 vision encoder (\texttt{nf4\_4bit\_fp16\_vis}) to minimize compute footprint.
+
+\subsection{Cross-Family Double Dissociation and Causal Axis Bleed}
+\label{sec:exp_diagnosis}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Four-Model / Three-Architecture Double-Dissociation Benchmark ($n{=}32$ Fresh Disjoint Targets, Equal 64-Token Budget).}
+Across all three independent general-purpose MLLM families, prepending a large irrelevant image (\texttt{C2}) causes statistically significant free-box degradation and monotonic downward vertical drift ($+\dy$), whereas moving the exact same distractor after the target (\texttt{C3}) reverses downward drift ($p \le 1.1{\times}10^{-4}$). On the exact same \texttt{C2} inputs, discrete Set-of-Mark (\texttt{SoM [1..4]}) selection accuracy remains intact. Multi-image SFT (\texttt{Migician-7B}) suppresses the large mIoU drop at the cost of lower base accuracy and retains a significant residual $+\dy$ ($p{=}0.0435$).}
+\label{tab:cross_family}
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Model (Architecture / Coords)} & \textbf{Condition} & \textbf{Acc@0.5 (\%)} & \textbf{mIoU} & \textbf{Unclipped $\dy$} & \textbf{$y$-Ovf (\%)} & \textbf{SoM [1..4] (\%)} & \textbf{Paired Wilcoxon Tests} \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{Qwen2.5-VL-7B}\\{\scriptsize Qwen-ViT + Qwen2.5 · Pixel}}}
+ & \texttt{C0} Target Only & \best{65.6} & \best{0.599} & $0.000$ & 9.7 & 59.4 & \texttt{C2 vs C0} mIoU: $\mathbf{p=1.8{\times}10^{-5}}$ \\
+ & \texttt{C1} Small Prefix (112px) & 21.9 & 0.261 & $+0.103$ & 32.3 & \best{68.8} & \texttt{C2 vs C0} $\dy$: $\mathbf{p=8.0{\times}10^{-4}}$ \\
+ & \cellcolor{rowgray}\texttt{C2} Large Prefix (448px) & \cellcolor{rowgray}\textcolor{negred}{\textbf{18.8}} & \cellcolor{rowgray}\textcolor{negred}{\textbf{0.234}} & \cellcolor{rowgray}\textcolor{negred}{$\mathbf{+0.125}$} & \cellcolor{rowgray}\textcolor{negred}{\textbf{38.7}} & \cellcolor{rowgray}\textcolor{posgreen}{\textbf{68.8}} & \texttt{C2 vs C3} mIoU: $\mathbf{p=0.0016}$ \\
+ & \texttt{C3} Large Suffix (448px) & 40.6 & 0.363 & $-0.061$ & 10.7 & 56.3 & \texttt{C2 vs C3} $\dy$: $\mathbf{p=7.5{\times}10^{-8}}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{GLM-4.1V-9B}\\{\scriptsize AimV2 + GLM-4 · $[0,1000]$}}}
+ & \texttt{C0} Target Only & \best{78.1} & \best{0.681} & $0.000$ & 0.0 & \best{78.1} & \texttt{C2 vs C0} mIoU: $\mathbf{p=0.043}$ \\
+ & \texttt{C1} Small Prefix (112px) & 78.1 & 0.651 & $+0.029$ & 0.0 & 75.0 & \texttt{C2 vs C0} $\dy$: $\mathbf{p=0.0051}$ \\
+ & \cellcolor{rowgray}\texttt{C2} Large Prefix (448px) & \cellcolor{rowgray}\textcolor{negred}{\textbf{65.6}} & \cellcolor{rowgray}\textcolor{negred}{\textbf{0.561}} & \cellcolor{rowgray}\textcolor{negred}{$\mathbf{+0.063}$} & \cellcolor{rowgray}0.0 & \cellcolor{rowgray}\textcolor{posgreen}{\textbf{75.0}} & \texttt{C2 vs C3} mIoU: $p=0.126$ ($+0.104$) \\
+ & \texttt{C3} Large Suffix (448px) & 71.9 & 0.665 & $-0.004$ & 0.0 & 78.1 & \texttt{C2 vs C3} $\dy$: $\mathbf{p=1.1{\times}10^{-4}}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{InternVL3-8B}\\{\scriptsize InternViT Tiled · No MRoPE}}}
+ & \texttt{C0} Target Only & \best{65.6} & \best{0.593} & $0.000$ & 0.0 & \best{81.3} & \texttt{C2 vs C0} mIoU: $\mathbf{p=8.3{\times}10^{-4}}$ \\
+ & \texttt{C1} Small Prefix (112px) & 46.9 & 0.455 & $+0.004$ & 0.0 & \best{81.3} & \texttt{C2 vs C0} $\dy$: $\mathbf{p=0.0225}$ \\
+ & \cellcolor{rowgray}\texttt{C2} Large Prefix (Tiled) & \cellcolor{rowgray}\textcolor{negred}{\textbf{46.9}} & \cellcolor{rowgray}\textcolor{negred}{\textbf{0.457}} & \cellcolor{rowgray}\textcolor{negred}{$\mathbf{+0.024}$} & \cellcolor{rowgray}0.0 & \cellcolor{rowgray}\textcolor{posgreen}{\textbf{81.3}} & \texttt{C2 vs C3} mIoU: $p=0.191$ \\
+ & \texttt{C3} Large Suffix (Tiled) & 53.1 & 0.490 & $-0.033$ & 0.0 & \best{81.3} & \texttt{C2 vs C3} $\dy$: $\mathbf{p=6.6{\times}10^{-5}}$ \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{Migician-7B}\\{\scriptsize 630K Multi-Image SFT}}}
+ & \texttt{C0} Target Only & 56.3 & 0.511 & $0.000$ & 0.0 & 71.9 & \texttt{C2 vs C0} mIoU: $p=1.00$ (SFT flat) \\
+ & \texttt{C1} Small Prefix (112px) & 53.1 & 0.492 & $+0.012$ & 0.0 & 62.5 & \texttt{C2 vs C0} $\dy$: $\mathbf{p=0.0435}$ (resid.) \\
+ & \cellcolor{rowgray}\texttt{C2} Large Prefix (448px) & \cellcolor{rowgray}59.4 & \cellcolor{rowgray}0.504 & \cellcolor{rowgray}\textcolor{negred}{$\mathbf{+0.014}$} & \cellcolor{rowgray}0.0 & \cellcolor{rowgray}59.4 & Equal-tok: Tall ($+0.020$) vs Wide ($+0.008$) \\
+ & \texttt{C3} Large Suffix (448px) & 53.1 & 0.465 & $-0.003$ & 0.0 & 59.4 & Lower base mIoU (0.511 vs.\ 0.593--0.681) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Universal Double Dissociation Across Three Independent Families.}
+Table~\ref{tab:cross_family} and Figure~\ref{fig:cross_family} present the complete four-model comparison.
+Every general-purpose MLLM family exhibits the exact same qualitative and statistically significant pattern under \texttt{C2} (large prefix):
+\begin{itemize}
+    \item \texttt{Qwen2.5-VL-7B} drops by \textbf{$-46.9$ pp} in \texttt{Acc@0.5} ($65.6\% \to 18.8\%$, mIoU $-0.364$, $p{=}1.8\times 10^{-5}$) with a massive downward shift $\dy{=}+0.125$ (95\% CI $[+0.061, +0.186]$; 83.3\% of targets shift downward) and 38.7\% raw $y$-overflow. Moving the distractor to suffix (\texttt{C3}) halves overflow to 10.7\% and reverses $\dy$ to $-0.061$ ($p{=}7.5\times 10^{-8}$). Yet \texttt{SoM [1..4]} selection under \texttt{C2} actually reaches \textbf{68.8\%} (zero degradation vs.\ 59.4\% on \texttt{C0}).
+    \item \texttt{GLM-4.1V-9B} (independent AimV2 vision encoder + GLM-4 LLM + $[0,1000]$ normalized coordinates) drops by \textbf{$-12.5$ pp} ($78.1\% \to 65.6\%$, mIoU $0.681 \to 0.561$, $p{=}0.043$) with monotonic downward drift $\dy{=}+0.029$ (\texttt{C1}) $\to +0.063$ (\texttt{C2}, $p{=}0.0051$), recovering $+0.104$ mIoU and zero drift ($\dy{=}-0.004$, $p{=}1.1\times 10^{-4}$) under \texttt{C3}. Its \texttt{SoM} accuracy stays intact at \textbf{75.0\%} (within 3.1 pp of \texttt{C0}).
+    \item \texttt{InternVL3-8B} (InternViT-300M tiled architecture with \emph{no} 3D MRoPE) drops by \textbf{$-18.8$ pp} ($65.6\% \to 46.9\%$, mIoU $0.593 \to 0.457$, $p{=}8.3\times 10^{-4}$) with $\dy{=}+0.024$ ($p{=}0.0225$; \texttt{C2 vs.\ C3} $\dy$ $p{=}6.6\times 10^{-5}$), while its \texttt{SoM} selection remains \textbf{100\% invariant at 81.3\% across all four conditions}.
+\end{itemize}
+This rules out single-checkpoint, pixel-coordinate, or 3D-MRoPE-only artifacts: coordinate collapse under preserved recognition is a general multi-image MLLM phenomenon.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig2_cross_family.pdf}
+    \caption{\textbf{Cross-Family Double Dissociation and Unclipped Vertical Drift ($n{=}32$ Fresh Disjoint Targets).}
+    (a)~All three general-purpose architectures show sharp free-box drops under \texttt{C2} large prefix while maintaining intact discrete \texttt{SoM [1..4]} selection on the exact same inputs.
+    (b)~Unclipped vertical drift $\dy$ (with 2,000-bootstrap 95\% CIs) grows monotonically with prefix size (\texttt{C1}$\to$\texttt{C2}) and flips sign immediately under suffix placement (\texttt{C3}) across all families.}
+    \label{fig:cross_family}
+\end{figure*}
+
+\paragraph{Causal Proof of Axis-Specific 2D Spatial-Extent Bleed and Label Control.}
+Figure~\ref{fig:axis_bleed} summarizes our causal intervention on \texttt{Qwen2.5-VL-7B} holding visual token count \emph{strictly identical} (316.47 mean input tokens for both \texttt{C4} wide $448{\times}112$ and \texttt{C5} tall $112{\times}448$):
+\begin{itemize}
+    \item \textbf{Wide prefix (\texttt{C4})} selectively increases rightward horizontal drift ($\dx{=}+0.049$ vs.\ $+0.009$ for tall) and doubles raw $x$-overflow (\textbf{21.9\%} vs.\ \textbf{9.7\%}).
+    \item \textbf{Tall prefix (\texttt{C5})} selectively increases downward vertical drift ($\dy{=}+0.147$ vs.\ $+0.081$ for wide) and raises raw $y$-overflow (\textbf{35.5\%} vs.\ \textbf{21.9\%}).
+    \item Paired Wilcoxon tests (\texttt{Tall $-$ Wide}, $n{=}31$ paired parseable targets) confirm simultaneous axis-specific divergence: $\Delta x{=}-0.053$ ($\mathbf{p{=}0.0053}$) and $\Delta y{=}+0.065$ ($\mathbf{p{=}0.0108}$). Even \texttt{Migician-7B} exhibits the same directional residual at equal 289.5 tokens (tall $\dy{=}+0.020$ vs.\ wide $+0.008$, a $2.4\times$ ratio).
+\end{itemize}
+Finally, replacing numeral tags (\texttt{Image 1/2}) with alphabetic tags (\texttt{Image A/B}) on the exact same 32 fresh targets (Figure~\ref{fig:axis_bleed}c) yields \texttt{C2\_AB} \texttt{Acc@0.5} = \textbf{12.5\%} (mIoU 0.164, $y$-overflow 66.7\%, $\dy{=}+0.256$) vs.\ \texttt{C3\_AB} \texttt{Acc@0.5} = \textbf{46.9\%} (mIoU 0.373, $y$-overflow 26.9\%, $\dy{=}-0.023$; paired Wilcoxon mIoU $p{=}1.2\times 10^{-4}$, $\dy$ $p{=}1.0\times 10^{-5}$), ruling out numeral-label artifacts.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_axis_bleed.pdf}
+    \caption{\textbf{Causal Mechanism Proof and Label-Counterbalancing Control (\texttt{Qwen2.5-VL-7B}, $n{=}32$).}
+    (a--b)~At \emph{exact} equal input length (316.5 tokens), a wide $448{\times}112$ prefix drives horizontal drift $+\dx$ and $x$-overflow (21.9\% vs.\ 9.7\%, $p{=}0.0053$), whereas a tall $112{\times}448$ prefix drives vertical drift $+\dy$ and $y$-overflow (35.5\% vs.\ 21.9\%, $p{=}0.0108$).
+    (c)~Replacing \texttt{Image 1/2} with \texttt{Image A/B} reproduces an even stronger prefix-vs.-suffix collapse ($\dy$ $p{=}1.0{\times}10^{-5}$).}
+    \label{fig:axis_bleed}
+\end{figure*}
+
+\subsection{Zero-Training \ips{} and \hips{} Evaluation}
+\label{sec:exp_ips}
+
+We evaluate our training-free \ips{} and unified \hips{} head-to-head against \texttt{Joint [Ref,Tgt]}, \texttt{Target-First [Tgt,Ref]}, and \texttt{Text-Bridge} (isolated single-image VLM grounding from reference descriptions) on strictly deduplicated MIG-Bench \texttt{multi\_view} ($n{=}32$ unique cross-view pairs) and \texttt{refer\_grounding} ($n{=}24$ unique reference pairs), reporting both Stage~2 BF16 (L4) and Stage~3 NF4 (T4) runs with exact latency and token profiling in Tables~\ref{tab:ips_main} and~\ref{tab:compute}.
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Head-to-Head Evaluation of Training-Free \ips{} and \hips{} on Strictly Deduplicated MIG-Bench Subtasks (\texttt{Qwen2.5-VL-7B} + Frozen GroundingDINO-Base, Equal 64-Token Budget).}
+We report both \texttt{Acc@0.5} / \texttt{mIoU} and explicit recall-selection decomposition (\texttt{Rec@0.5}, \texttt{SelAcc | Rec}) plus View-1 mirror stability (\texttt{Same-ID}, \texttt{Self-IoU}).}
+\label{tab:ips_main}
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Task \& Precision} & \textbf{Method (0 Trainable Params)} & \textbf{Acc@0.5 (\%)} & \textbf{mIoU} & \textbf{Rec@0.5 (\%)} & \textbf{SelAcc$|$Rec (\%)} & \textbf{Mirror Same-ID} & \textbf{Mirror Self-IoU} \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{\texttt{multi\_view}\\($n{=}32$ unique,\\BF16 / L4)}}
+ & Joint \texttt{[Ref, Tgt]} & 0.0 & 0.121 & -- & -- & -- & 0.139$^\dagger$ \\
+ & Target-First \texttt{[Tgt, Ref]} & 6.3 & 0.161 & -- & -- & -- & -- \\
+ & Text-Bridge (Isolated VLM) & 34.4 & 0.325 & -- & -- & -- & -- \\
+ & \cellcolor{oursblue}\textbf{\ips{} (Ours, GDINO SoM)} & \cellcolor{oursblue}\best{40.6} & \cellcolor{oursblue}\best{0.368} & \cellcolor{oursblue}56.3 & \cellcolor{oursblue}\best{72.2} & \cellcolor{oursblue}84.4\% & \cellcolor{oursblue}0.861 \\
+ & \cellcolor{oursblue}\textbf{\ips{} under Mirror(View 1)} & \cellcolor{oursblue}\best{40.6} & \cellcolor{oursblue}\best{0.381} & \cellcolor{oursblue}56.3 & \cellcolor{oursblue}\best{72.2} & \cellcolor{oursblue}84.4\% & \cellcolor{oursblue}0.861 \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\texttt{refer\_grounding}\\($n{=}24$ unique,\\BF16 / L4)}}
+ & Joint \texttt{[Ref, Tgt]} & 0.0 & 0.035 & -- & -- & -- & -- \\
+ & Target-First \texttt{[Tgt, Ref]} & 0.0 & 0.017 & -- & -- & -- & -- \\
+ & Text-Bridge (Isolated VLM) & \best{75.0} & \best{0.575} & -- & -- & -- & -- \\
+ & \ips{} (GDINO-only SoM) & 54.2 & 0.513 & 87.5 & 61.9 & -- & -- \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\texttt{refer\_grounding}\\($n{=}24$ unique,\\NF4 / T4)}}
+ & Joint \texttt{[Ref, Tgt]} & 0.0 & 0.072 & -- & -- & -- & -- \\
+ & Target-First \texttt{[Tgt, Ref]} & 29.2 & 0.267 & -- & -- & -- & -- \\
+ & Text-Bridge (Isolated VLM) & 54.2 & 0.497 & -- & -- & -- & -- \\
+ & \cellcolor{oursblue}\textbf{\hips{} (Ours, Unified Union)} & \cellcolor{oursblue}\best{66.7} & \cellcolor{oursblue}\best{0.638} & \cellcolor{oursblue}\best{91.7} & \cellcolor{oursblue}\best{72.7} & \cellcolor{oursblue}37.5\% bypass & \cellcolor{oursblue}-- \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\texttt{multi\_view}\\($n{=}32$ unique,\\NF4 / T4)}}
+ & Joint \texttt{[Ref, Tgt]} & 3.1 & 0.148 & -- & -- & -- & -- \\
+ & Target-First \texttt{[Tgt, Ref]} & 12.5 & 0.143 & -- & -- & -- & -- \\
+ & Text-Bridge (Isolated VLM) & \best{34.4} & \best{0.327} & -- & -- & -- & -- \\
+ & \cellcolor{oursblue}\textbf{\hips{} (Ours, Unified Union)} & \cellcolor{oursblue}31.3 & \cellcolor{oursblue}0.298 & \cellcolor{oursblue}50.0 & \cellcolor{oursblue}62.5 & \cellcolor{oursblue}\best{87.5\%} & \cellcolor{oursblue}\best{0.882} \\
+\bottomrule
+\multicolumn{8}{@{}l@{}}{\scriptsize $^\dagger$Joint Mirror Self-IoU measured on Pilot~1 deduplicated \texttt{multi\_view} off-center pairs ($n{=}12$, $r{=}+0.759$).}
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Key Empirical Findings.}
+\begin{enumerate}
+    \item \textbf{Breaking the Multi-View Bottleneck with Zero Training}: In BF16 on \texttt{multi\_view} ($n{=}32$), \texttt{Joint} completely collapses to \textbf{0.0\%} \texttt{Acc@0.5} (0.121 mIoU), and \texttt{Target-First} reaches only 6.3\%. \ips{} jumps to \textbf{40.6\% \texttt{Acc@0.5} / 0.368 mIoU}, surpassing \texttt{Text-Bridge} (34.4\% / 0.325) by +6.3 pp. Explicit decomposition reveals that the remaining bottleneck is \emph{detector proposal recall} (\texttt{Rec@0.5} = 56.3\%), while the frozen multi-image MLLM selects the right box \textbf{72.2\%} of the time once recalled.
+    \item \textbf{Dramatic Cross-View Mirror Stability}: Horizontally mirroring the reference view (\texttt{View 1}) devastates \texttt{Joint} predictions (Self-IoU 0.139). Under \ips{} (BF16) and \hips{} (NF4), mirroring preserves exact accuracy (\textbf{40.6\%} / \textbf{31.3\%}), selects the identical candidate ID on \textbf{84.4\%--87.5\%} of pairs, and achieves \textbf{0.861--0.882} mean Self-IoU ($6.3\times$ higher than Joint).
+    \item \textbf{Complementary Regimes and Unified \hips{} Gain}: In BF16, detector-only \ips{} trailed \texttt{Text-Bridge} on single-instance \texttt{refer\_grounding} (54.2\% vs.\ 75.0\%) due to minor marker occlusion on lone objects (mean 2.25 proposals). By unifying isolated VLM and GroundingDINO proposals with single-candidate bypass (37.5\% of pairs bypass SoM), \hips{} raises \texttt{Rec@0.5} to \textbf{91.7\%}, lifts \texttt{SelAcc$|$Rec} to \textbf{72.7\%}, and achieves \textbf{66.7\% \texttt{Acc@0.5} / 0.638 mIoU} on T4 NF4---beating matched-precision \texttt{Text-Bridge} (54.2\% / 0.497) by \textbf{+12.5 pp} and \textbf{+0.141 mIoU}. On cluttered \texttt{multi\_view} under 4-bit NF4, union pooling lifts recall over GDINO alone ($46.9\% \to 50.0\%$), though 4-bit quantization reduces fine-grained category/SoM fidelity relative to BF16 (72.2\% $\to$ 62.5\% \texttt{SelAcc$|$Rec}), underscoring that full-precision vision-language inference benefits cluttered SoM selection.
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig4_ips_eval.pdf}
+    \caption{\textbf{Zero-Training \ips{} and \hips{} Performance, Error Decomposition, and Mirror Stability.}
+    (a)~\ips{} (BF16) beats all baselines on cluttered \texttt{multi\_view} (40.6\% vs.\ 34.4\% Text-Bridge and 0.0\% Joint), while unified \hips{} outperforms Text-Bridge by +12.5 pp on \texttt{refer\_grounding} (66.7\% vs.\ 54.2\%).
+    (b)~Decomposing recall vs.\ conditional selection shows strong discrete matching (72.2\%--72.7\% \texttt{SelAcc$|$Rec}) and $6.3\times$ higher View-1 mirror stability (0.882 vs.\ 0.139 Self-IoU).}
+    \label{fig:ips_eval}
+\end{figure*}
+
+\paragraph{Compute and Latency Accounting.}
+Table~\ref{tab:compute} details exact forward passes, token counts, and wall-clock latency measured on Tesla T4 (NF4).
+While \hips{} adds $\sim$1.7\,s over \texttt{Text-Bridge} (5.04--5.36\,s vs.\ 3.38--3.57\,s; of which GroundingDINO accounts for only 0.62--0.65\,s), it requires \textbf{zero training hours}, \textbf{zero extra trainable parameters}, and eliminates catastrophic coordinate failure.
+Figure~\ref{fig:qualitative} visualizes two real MIG-Bench \texttt{multi\_view} cases where \texttt{Joint} suffers severe drift or raw $y$-overflow ($y_2{=}1.11 > 1.0$) while \hips{} selects the exact target candidate cleanly.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Exact Compute, Token, and Latency Accounting per Sample (Tesla T4, NF4 4-bit + FP16 Vision).}}
+\label{tab:compute}
+\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Calls} & \textbf{In / Out Tok} & \textbf{MV Lat (s)} & \textbf{RG Lat (s)} \\
+\midrule
+Joint \texttt{[Ref, Tgt]} & 1 VLM & 442 / 29 & 2.07 & 1.98 \\
+Target-First \texttt{[Tgt, Ref]} & 1 VLM & 442 / 25 & 1.84 & 2.05 \\
+Text-Bridge (Iso VLM) & 2 VLM & 481 / 55 & 3.57 & 3.38 \\
+\rowcolor{oursblue}\textbf{\hips{} (Ours)} & 3--4 VLM + 1 Det & 1131 / 59 & 5.36 & 5.04 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig5_qualitative.pdf}
+    \caption{\textbf{Qualitative Examples from Real MIG-Bench \texttt{multi\_view}.}
+    \emph{Top (Kitchen Fisheye)}: \texttt{Joint [Ref,Tgt]} drifts upward into empty space (IoU 0.16), whereas \hips{} accurately picks candidate \texttt{\#3} (IoU 0.65, Mirror Self-IoU 1.00).
+    \emph{Bottom (Basketball Court)}: \texttt{Joint} exhibits raw vertical coordinate overflow off the bottom of the frame ($y_2{=}1.11{>}1.0$, IoU 0.14) and GDINO alone misses the player; \hips{} includes the clean isolated VLM box as candidate \texttt{\#2} and selects it cleanly (IoU 0.56, Mirror Self-IoU 1.00).}
+    \label{fig:qualitative}
+\end{figure*}

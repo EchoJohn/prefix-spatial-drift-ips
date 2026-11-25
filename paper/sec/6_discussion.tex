@@ -1,0 +1,25 @@
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:discussion}
+
+\subsection{Why Multi-Image SFT Alone Is Not a Free Lunch}
+Our four-model diagnosis reveals a nuanced trade-off between general-purpose MLLMs and multi-image grounding specialists.
+Fine-tuning on 630K multi-image grounding examples (\texttt{Migician-7B}~\cite{li2025migician}) indeed flattens the large \texttt{C0}$\to$\texttt{C2} mIoU collapse ($0.511 \to 0.504$, $p{=}1.00$), demonstrating that supervised exposure can partially absorb prefix scale shifts.
+However, this comes with two tangible limitations:
+(1)~base single-image precision lags behind modern general-purpose MLLMs (\texttt{C0} mIoU $0.511$ vs.\ $0.593$--$0.681$ for \texttt{InternVL3}, \texttt{Qwen2.5-VL}, and \texttt{GLM-4.1V}), and
+(2)~a statistically significant residual downward bias still survives ($\dy{=}+0.014$, $p{=}0.0435$, with tall prefixes still drifting $2.4\times$ further than equal-token wide prefixes).
+In contrast, training-free \ips{}/\hips{} preserves the full single-image localization accuracy of any strong off-the-shelf foundation model while eliminating prefix-induced coordinate corruption by architectural separation.
+
+\subsection{Limitations and Future Work}
+To ensure transparent scientific reporting, we highlight four explicit boundaries of this study:
+\begin{enumerate}
+    \item \textbf{Sample Scale}: Our cross-family double-dissociation suite evaluates $n{=}32$ strictly path-disjoint targets (64 unique images) and our end-to-end cross-view/reference comparisons cover 56 strictly deduplicated pairs to respect a lightweight compute budget. While paired Wilcoxon tests yield $p < 10^{-4}$--$10^{-7}$ across independent families, scaling to $n{\ge}200$ scene-disjoint targets across MIG-Bench, MC-Bench~\cite{xu2025mcbench}, and FineCops-Ref~\cite{liu2024finecops} (including negative abstention) is an important next step.
+    \item \textbf{Proposal Recall Ceiling}: As our explicit decomposition shows, \ips{} and \hips{} cannot recover targets missed by every isolated proposer (e.g., heavily occluded or tiny cross-view objects). Combining stronger open-vocabulary detectors or multi-scale isolated crops can directly lift this recall upper bound without modifying the selection stage.
+    \item \textbf{Marker Occlusion and Precision}: Overlaying numeric SoM tags can slightly occlude very small objects when multiple proposals cluster tightly. Exploring numbered crop-grid layouts alongside thin outlines is a promising zero-training refinement. Furthermore, our Stage~3 unified \hips{} timing and label-control runs used 4-bit NF4 quantization (with FP16 vision encoder) on a single Tesla T4 to minimize compute cost; we report exact hardware and precision alongside our BF16 L4 runs.
+    \item \textbf{Selection vs.\ Coordinate Invariance}: Isolated proposals guarantee \emph{prefix-invariant box coordinates}, not perfect \emph{identity selection} under arbitrary viewpoint shifts. In \texttt{multi\_view}, explicit red reference boxes on View~1 may also interact with visual attention; evaluating markerless cross-view benchmarks such as ReasonMatch-Bench~\cite{zhong2026reasonmatch} will further separate visual-marker attraction from pure cross-view frame interference.
+\end{enumerate}
+
+\subsection{Conclusion}
+We investigated why native-grounding MLLMs suffer severe localization collapse in multi-image and cross-view grounding.
+Through controlled, strictly deduplicated experiments across four models and three independent VLM architectures (\texttt{Qwen2.5-VL-7B}, \texttt{GLM-4.1V-9B}, \texttt{InternVL3-8B}, and \texttt{Migician-7B}), we established a reproducible \textbf{double dissociation}: preceding images induce directional, prefix-size-dependent coordinate drift and accuracy collapse in free-form box regression, while discrete Set-of-Mark candidate selection on the exact same inputs remains intact.
+An equal-token wide-vs.-tall prefix experiment causally linked this drift to \textbf{axis-specific 2D spatial-extent bleed} ($W_{\text{prev}} \to +\dx$, $H_{\text{prev}} \to +\dy$) rather than 1D sequence-length distraction, and alphabetic labeling confirmed it is not a numeral-tag artifact.
+Exploiting this mechanism, our zero-training \textbf{Isolated-Proposal Selection (\ips{})} and unified \textbf{\hips{}} decouple isolated coordinate generation from multi-image visual ID selection, substantially outperforming joint and target-first baselines while boosting cross-view mirror stability from $0.139$ to $>0.86$ Self-IoU with zero retraining.

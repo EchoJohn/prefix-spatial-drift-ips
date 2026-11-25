@@ -1,0 +1,40 @@
+\section{Introduction}
+\label{sec:intro}
+
+Multimodal Large Language Models (MLLMs) such as Qwen2.5-VL~\cite{bai2025qwen25vl}, GLM-4.1V~\cite{hong2025glm41v}, and InternVL3~\cite{zhu2025internvl3} have achieved impressive accuracy on single-image referring expression comprehension.
+Yet when the exact same models are deployed on \emph{multi-image} or \emph{cross-view} visual grounding---where a query refers to an object across multiple candidate photos or from an alternate camera viewpoint~\cite{xu2025mcbench,li2025migician,zhong2026reasonmatch}---their bounding-box accuracy collapses catastrophically.
+On MIG-Bench \texttt{group\_grounding}~\cite{li2025migician}, for example, \texttt{Qwen2.5-VL-7B} identifies the correct image among four candidates \textbf{87.5\%} of the time, yet its joint end-to-end bounding-box accuracy (\texttt{Acc@0.5}) drops to \textbf{16.7\%}.
+More strikingly, simply passing the routed target image \emph{alone} back into the exact same frozen model multiplies accuracy by $2.5\times$ to \textbf{41.7\%} (Figure~\ref{fig:pilot1}).
+
+Why does multi-image context devastate localization even after the target image is known?
+Existing literature offers three partial explanations:
+(i)~training-based works~\cite{li2025migician,zheng2026gemvg,zheng2026cgc} attribute the gap to limited multi-image grounding data and scale up supervised fine-tuning (SFT) or reinforcement learning;
+(ii)~modular pipelines~\cite{xu2025mcbench,wang2025mrvg} route via intermediate text descriptions, which can discard fine-grained visual cues in cluttered multi-instance cross-view scenes; and
+(iii)~interference analyses~\cite{tian2025positionbias,vdahm2026,focus2026,backtothequestion2026} study order bias or cross-image attention leakage primarily in text-based visual question answering (VQA), leaving the geometry of \emph{continuous 2D spatial coordinate readout} largely unexamined.
+
+In this paper, we perform a controlled mechanistic diagnosis across four models spanning three genuinely independent VLM architectures (\texttt{Qwen2.5-VL-7B}, \texttt{GLM-4.1V-9B}, \texttt{InternVL3-8B}, and the 630K multi-image grounding specialist \texttt{Migician-7B}) and uncover a fundamental \textbf{recognition-vs.-readout double dissociation}:
+\begin{enumerate}
+    \item \textbf{Prefix-Induced Directional Coordinate Drift}: Holding target pixels and referring expressions strictly fixed on 32 fresh, path-disjoint targets, prepending an irrelevant image (\texttt{C2}) triggers a monotonic, prefix-size-dependent \emph{downward} vertical coordinate drift ($+\dy$) and severe free-box localization drop across all three general-purpose MLLM families ($p{=}1.8\times 10^{-5}$ on Qwen2.5-VL, $p{=}0.043$ on GLM-4.1V, $p{=}8.3\times 10^{-4}$ on InternVL3). Moving the exact same distractor \emph{after} the target (\texttt{C3}) immediately reverses downward drift across all three families ($p \le 1.1\times 10^{-4}$). Even 630K multi-image SFT (\texttt{Migician-7B}) retains a statistically significant residual downward bias ($p{=}0.0435$) while degrading single-image precision.
+    \item \textbf{Discrete Instance Recognition Stays Intact}: On the exact same \texttt{C2} large-prefix inputs where free-form coordinates collapse, paired Set-of-Mark (SoM) discrete candidate selection (\texttt{[1..4]}) exhibits virtually zero degradation across all three general-purpose architectures (\eg, \texttt{InternVL3-8B} remains invariant at \textbf{81.3\%} across all four context conditions).
+    \item \textbf{Axis-Specific 2D Spatial-Extent Bleed}: By comparing equal-token wide ($448{\times}112$) vs.\ tall ($112{\times}448$) prefix distractors (identical 316.5 input tokens), we causally refute pure 1D sequence-length distraction: wide prefixes selectively push boxes rightward ($+\dx$, $p{=}0.0053$; $x$-overflow 21.9\% vs.\ 9.7\%), whereas tall prefixes selectively push boxes downward ($+\dy$, $p{=}0.0108$; $y$-overflow 35.5\% vs.\ 21.9\%). Alphabetic label counterbalancing (\texttt{Image A/B}) further confirms that drift is not caused by numeral tags ($p{=}1.0\times 10^{-5}$).
+\end{enumerate}
+
+Guided directly by this mechanism---and after verifying that naive single-pass decode-only attention masking (\texttt{TL-VAM}) and explicit target-dimension prompting fail to prevent drift---we introduce a minimal, strictly zero-training remedy: \textbf{Isolated-Proposal Selection (\ips{})} and its unified extension \textbf{\hips{}}.
+Rather than asking a multi-image MLLM to regress raw coordinates in a prefix-contaminated sequence, we generate clean candidate boxes strictly on the \emph{isolated} target image (using frozen GroundingDINO-Base~\cite{liu2024groundingdino} or its IoU-deduplicated union with an isolated single-image VLM box), render compact numbered SoM overlays, and restrict the frozen multi-image MLLM exclusively to discrete candidate-ID selection.
+This guarantees uncorrupted target-frame geometry while retaining full visual cross-view matching.
+
+\paragraph{Summary of Contributions.}
+\begin{itemize}
+    \item \textbf{Cross-Family Double-Dissociation Diagnosis}: We establish a controlled, audited protocol across four models and three independent architectures demonstrating that multi-image prefixes corrupt continuous 2D coordinate readout while leaving discrete visual instance selection intact.
+    \item \textbf{Causal Proof of 2D Axis-Specific Extent Bleed}: Using equal-token wide-vs.-tall prefix interventions and alphabetic label controls, we prove that prefix width and height bleed selectively along the $x$ and $y$ coordinate axes.
+    \item \textbf{Zero-Training \ips{} and \hips{} with Explicit Decomposition}: Our training-free decoupling elevates MIG-Bench \texttt{multi\_view} \texttt{Acc@0.5} from 0.0\% (Joint) to \textbf{40.6\%} (beating Text-Bridge's 34.4\%), boosts cross-view mirror Self-IoU from 0.139 to \textbf{0.861--0.882}, and achieves \textbf{66.7\%} \texttt{Acc@0.5} on \texttt{refer\_grounding} (+12.5 pp over Text-Bridge) with transparent recall/selection/latency accounting.
+\end{itemize}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig1_pilot1_migbench.pdf}
+    \caption{\textbf{Exploratory Diagnosis on Real MIG-Bench (\texttt{Qwen2.5-VL-7B}, BF16).}
+    (a)~On unconstrained \texttt{group\_grounding} ($n{=}24$), the model selects the correct target image 87.5\% of the time yet joint box \texttt{Acc@0.5} collapses to 16.7\%; isolating the routed image jumps accuracy $2.5\times$ to 41.7\%. Decode-only masking (\texttt{TL-VAM}) degrades mIoU (0.258 vs.\ 0.292).
+    (b)~Across all cross-image tasks, placing the target first (\texttt{Slot 1}) consistently outperforms target-last, while pure text-bridging saturates at 25.0\% on cluttered \texttt{multi\_view}.}
+    \label{fig:pilot1}
+\end{figure*}
