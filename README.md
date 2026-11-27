@@ -33,15 +33,20 @@ prefix-spatial-drift-ips/
 │   ├── sec/                            # Modular paper sections (0_abstract .. 6_discussion)
 │   ├── figures/                        # Publication-grade PDF & PNG figures
 │   └── scripts/generate_cvpr_figures.py
-├── scripts/                            # Reproducible experiment runners
+├── scripts/                            # Complete reproducible experiment & audit scripts
 │   ├── run_mig_pilot.py                # Stage 1: MIG-Bench 4-task diagnosis & TL-VAM
-│   └── run_stage3_hybrid_ips.py        # Stage 3: Image A/B control + Hybrid-IPS + latency
+│   ├── run_cross_family_discriminating.py # Stage 2 Run 1: 4-model / 3-arch double dissociation + SoM
+│   ├── run_wide_vs_tall_causal.py      # Stage 2 Run 2: Equal-token wide (448x112) vs tall (112x448)
+│   ├── run_ips_bf16.py                 # Stage 2 Run 3: BF16 Route A (IPS) on multi_view & refer_grounding
+│   ├── run_stage3_hybrid_ips.py        # Stage 3: Image A/B label control + Unified Hybrid-IPS + latency
+│   ├── verify_paper_tables.py          # Zero-GPU audit: recomputes all Table 1-3 metrics & p-values
+│   └── generate_summary_figures.py     # Summary report figures
 ├── results/                            # Verified raw JSON / JSONL prediction logs
 │   ├── pilot1/                         # Stage 1 MIG-Bench logs (results.json, predictions.jsonl)
 │   ├── discriminating/                 # Stage 2 Run 1: Qwen2.5-VL & GLM-4.1V (32 fresh targets)
 │   ├── stage2/                         # Stage 2: InternVL3, Migician, Wide-vs-Tall, IPS
 │   └── stage3/                         # Stage 3: Image A/B control, Hybrid-IPS, qualitative cases
-├── docs/                               # Research report, proposal, audit & interactive HTML summary
+├── docs/                               # Research report, proposal, audit & summary
 └── requirements.txt
 ```
 
@@ -49,16 +54,26 @@ prefix-spatial-drift-ips/
 
 ## Quick Reproduction
 
-### 1. Regenerate All 5 CVPR Paper Figures from Raw Logs (CPU, <10 seconds)
+### 1. Zero-GPU Verification: Recompute All Paper Tables & Regenerate All 5 CVPR Figures (<10s)
 ```bash
 pip install -r requirements.txt
+python scripts/verify_paper_tables.py
 python paper/scripts/generate_cvpr_figures.py
 ```
 
-### 2. Re-Run Stage 1 / Stage 3 Experiments (Single GPU: Colab L4 or T4)
+### 2. Re-Run GPU Experiments (Single GPU: Colab L4 or T4)
 ```bash
 # Stage 1: MIG-Bench 4-subtask exploratory diagnosis + TL-VAM
 python scripts/run_mig_pilot.py
+
+# Stage 2 Run 1: Cross-family double dissociation across 4 models / 3 independent architectures
+python scripts/run_cross_family_discriminating.py --model qwen25vl  # or glm41v / internvl3 / migician
+
+# Stage 2 Run 2: Equal-token wide (448x112) vs tall (112x448) causal bleed test
+python scripts/run_wide_vs_tall_causal.py --model qwen25vl
+
+# Stage 2 Run 3: BF16 Route A (IPS) on multi_view (n=32) & refer_grounding (n=24)
+python scripts/run_ips_bf16.py --task multi_view --out outputs/run3a_multiview_ips.json
 
 # Stage 3: Label counterbalancing (Image A/B) + Unified Hybrid-IPS + latency profiling
 python scripts/run_stage3_hybrid_ips.py
